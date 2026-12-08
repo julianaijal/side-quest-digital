@@ -19,7 +19,8 @@ export const metadata: Metadata = {
   applicationName: site.name,
   authors: [{ name: site.person }],
   alternates: { canonical: '/' },
-  robots: { index: true, follow: true },
+  // Large previews in Search and Discover; full snippets and video previews.
+  robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   verification: { other: { 'msvalidate.01': '6C74C8EC533D4FDCF004DF6D2255BC0B' } },
   openGraph: {
     type: 'website',
