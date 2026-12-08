@@ -63,3 +63,22 @@ test('frontmatter keeps rejecting unknown fields and bad dates', () => {
   assert.throws(() => parsePost('p.md', '---\ntitle: T\ndescription: D\ndate: 2026-12-08\ncover: x\n---\nBody'), /unknown/);
   assert.throws(() => parsePost('p.md', '---\ntitle: T\ndescription: D\ndate: 8 December\n---\nBody'), /YYYY-MM-DD/);
 });
+
+test('images and word count are collected for structured data', () => {
+  const source = [
+    '---',
+    'title: T',
+    'description: D',
+    'date: 2026-12-08',
+    '---',
+    'Three short words.',
+    '',
+    '![The app icon](/icon-192.png "A caption")',
+    '',
+    'See [the docs](https://example.com/docs) now.',
+  ].join('\n');
+  const post = parsePost('images.md', source);
+  assert.deepEqual(post.images, [{ src: '/icon-192.png', alt: 'The app icon', caption: 'A caption', width: 192, height: 192 }]);
+  assert.equal(post.wordCount, 7);
+  assert.deepEqual(parsePost('none.md', '---\ntitle: T\ndescription: D\ndate: 2026-12-08\n---\nNo images.').images, []);
+});
