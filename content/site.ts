@@ -370,6 +370,7 @@ export const site = {
     empty: 'No posts yet.',
     backLabel: 'Back to the homepage',
     allPostsLabel: 'All posts',
+    bylineLabel: 'By',
     publishedLabel: 'Published',
     updatedLabel: 'Updated',
     eventLabel: 'Notes from',
