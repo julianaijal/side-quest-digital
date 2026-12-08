@@ -6,12 +6,13 @@
 // for the page copy. A headless CMS can replace the source later without
 // touching the pages.
 //
-// Only Node built-ins and marked are imported, so the copy rules test can
-// load this file directly with `node --test`.
+// Only Node built-ins, marked and yaml are imported, so the copy rules test
+// can load this file directly with `node --test`.
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Marked, type Tokens } from 'marked';
+import { parse as parseYaml } from 'yaml';
 
 export type PostEvent = {
   name: string;
@@ -108,25 +109,35 @@ const marked = new Marked({
 });
 
 /**
- * Parses the `key: value` lines between the opening and closing `---`.
- * Deliberately not YAML: one value per line, optionally in double quotes.
+ * Parses the YAML frontmatter between the opening and closing `---`, as
+ * written by hand or by Pages CMS (quoted or folded strings, booleans).
+ * Values are flattened to trimmed strings; an empty value counts as unset.
+ * YAML 1.2 keeps unquoted dates as strings, so 2026-12-08 stays as written.
  */
 function parseFrontmatter(file: string, source: string) {
-  const match = source.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  const match = source.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!match) throw new Error(`${file}: starts without a --- frontmatter block`);
+  let parsed: unknown;
+  try {
+    parsed = parseYaml(match[1]) ?? {};
+  } catch (error) {
+    throw new Error(`${file}: cannot read frontmatter: ${(error as Error).message}`);
+  }
+  if (typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error(`${file}: frontmatter must be key: value pairs`);
   const data: Record<string, string> = {};
-  for (const line of match[1].split('\n')) {
-    if (!line.trim()) continue;
-    const pair = line.match(/^([A-Za-z]+):\s*(.*)$/);
-    if (!pair) throw new Error(`${file}: cannot read frontmatter line "${line}"`);
-    const [, key, raw] = pair;
+  for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
     if (!fields.has(key)) throw new Error(`${file}: unknown frontmatter field "${key}"`);
-    data[key] = raw.replace(/^"(.*)"$/, '$1').trim();
+    if (value === null || value === undefined) continue;
+    if (typeof value !== 'string' && typeof value !== 'boolean') {
+      throw new Error(`${file}: "${key}" must be text`);
+    }
+    const text = String(value).trim();
+    if (text) data[key] = text;
   }
   return { data, markdown: match[2].trim() };
 }
 
-function parsePost(file: string, source: string): Post {
+export function parsePost(file: string, source: string): Post {
   const slug = file.replace(/\.md$/, '');
   if (!slugPattern.test(slug)) throw new Error(`${file}: file name must be lower case words joined by -`);
 
