@@ -49,6 +49,7 @@ export default function Blog() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'Blog',
+          '@id': `${absoluteUrl(blogPath())}#blog`,
           name: blog.title,
           description: blog.meta.description,
           url: absoluteUrl(blogPath()),
