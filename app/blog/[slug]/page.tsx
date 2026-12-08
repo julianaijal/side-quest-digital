@@ -145,6 +145,11 @@ export default async function BlogPost({ params }: Props) {
       <header className={styles.header}>
         <h1 className={styles.title}>{post.title}</h1>
         <p className={styles.meta}>
+          {blog.bylineLabel}{' '}
+          <Link href="/#about" rel="author">
+            {site.person}
+          </Link>
+          {' · '}
           {blog.publishedLabel} <time dateTime={post.date}>{formatDate(post.date)}</time>
           {post.updated && (
             <>
