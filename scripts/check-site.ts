@@ -174,6 +174,7 @@ async function main() {
   const postUrl = feed.body.match(/<item>[\s\S]*?<link>([^<]+)<\/link>/)?.[1];
   if (postUrl) {
     const postPath = new URL(postUrl).pathname;
+    check('/sitemap.xml', 'lists the newest blog post', sitemap.body.includes(`<loc>${postUrl}</loc>`));
     const post = await get(postPath);
     const block = post.body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? '';
     let types: string[] = [];
