@@ -165,6 +165,24 @@ async function main() {
       (feed.response.headers.get('content-type') ?? '').includes('xml'),
   );
 
+  // The newest post, if any, describes itself as a linked graph with a
+  // BlogPosting, its page and a breadcrumb.
+  const postUrl = feed.body.match(/<item>[\s\S]*?<link>([^<]+)<\/link>/)?.[1];
+  if (postUrl) {
+    const postPath = new URL(postUrl).pathname;
+    const post = await get(postPath);
+    const block = post.body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? '';
+    let types: string[] = [];
+    try {
+      types = (JSON.parse(block)['@graph'] ?? []).map((node: { '@type': string | string[] }) => node['@type']).flat();
+    } catch {
+      check(postPath, 'JSON-LD parses', false);
+    }
+    for (const type of ['WebPage', 'BlogPosting', 'BreadcrumbList']) {
+      check(postPath, `JSON-LD has a ${type}`, types.includes(type), types.join(', '));
+    }
+  }
+
   const llms = await get('/llms.txt');
   check('/llms.txt', 'served', llms.response.status === 200 && llms.body.startsWith('# '));
 
