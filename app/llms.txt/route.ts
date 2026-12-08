@@ -1,7 +1,19 @@
 import { site } from '@/content/site';
 import { absoluteUrl, isPlaceholder, obfuscatedEmail } from '@/lib/seo';
+import { blogPath, getPosts } from '@/lib/posts';
 
 export const dynamic = 'force-static';
+
+function blogLines(): string[] {
+  const posts = getPosts();
+  if (posts.length === 0) return [];
+  return [
+    `## ${site.llms.blogTitle}`,
+    '',
+    ...posts.map((post) => `- [${post.title}](${absoluteUrl(blogPath(post.slug))}): ${post.description}`),
+    '',
+  ];
+}
 
 // Plain text summary for AI assistants and crawlers (llmstxt.org).
 // Built from the same content file as the page, so the two never drift.
@@ -22,6 +34,7 @@ export function GET() {
     '',
     ...site.tools.items.map((tool) => `- [${tool.title}](${absoluteUrl(`/tools/${tool.slug}/`)}): ${tool.description}`),
     '',
+    ...blogLines(),
     `## ${llms.aiSearchTitle}`,
     '',
     `- MCP server: https://53f46811-756d-464c-a904-402310246256.search.ai.cloudflare.com/mcp`,
