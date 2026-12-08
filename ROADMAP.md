@@ -126,14 +126,14 @@ Checklist from the website specification the site follows (see `SPEC_MCP_URL` in
 
 Goal: Julian edits copy without touching code. The site stays static and fast.
 
-- [ ] Choose a headless CMS. Criteria: English content, free or cheap at this size, good preview, no client side SDK needed at runtime, webhook to trigger a rebuild or revalidation on Cloudflare.
+- [x] Choose a headless CMS: Pages CMS (free, Git based, `.pages.yml`). Blog posts and photos are edited there and saved as commits, so the build, tests and static output stay as they are.
 - [ ] Model the content after `content/site.ts`. Its shape is the contract: one singleton document for the page, with lists for services, steps and facts.
 - [ ] Swap the source behind `getSite()` in `content/getSite.ts`. Components only receive data as props, so they stay unchanged.
 - [ ] Keep `content/site.ts` as typed fallback and fixture for tests.
 - [ ] Revalidate on publish (on demand revalidation through the OpenNext cache on Cloudflare) instead of fetching on every request.
 - [ ] Run the copy rules test (`tests/content.test.ts`) against CMS content in CI, or validate on save in the CMS.
 - [ ] Draft preview for unpublished changes.
-- [ ] Optionally move blog posts into the CMS too: swap the source behind `getPosts()` in `lib/posts.ts`.
+- [ ] Page copy in Pages CMS: move the data in `content/site.ts` to a YAML or JSON file that `getSite()` reads, and add it to `.pages.yml` as a single file.
 
 ## Later ideas
 
