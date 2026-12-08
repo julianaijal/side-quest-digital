@@ -22,6 +22,15 @@ export type PostEvent = {
   location?: string;
 };
 
+export type PostImage = {
+  /** Path under public/, such as /blog/slug/photo.jpg. */
+  src: string;
+  alt: string;
+  caption?: string;
+  width: number;
+  height: number;
+};
+
 export type Post = {
   slug: string;
   title: string;
@@ -38,6 +47,10 @@ export type Post = {
   markdown: string;
   /** The body rendered to HTML. */
   html: string;
+  /** The images in the body, in reading order. The first is the lead image. */
+  images: PostImage[];
+  /** Words of running text, for structured data. */
+  wordCount: number;
 };
 
 export const postsDir = join(process.cwd(), 'content/blog');
@@ -87,6 +100,9 @@ export function imageSize(file: string): { width: number; height: number } {
 // Markdown title as caption: ![alt text](/blog/slug/photo.jpg "Caption").
 // They must stand on their own line and live in public/, because the content
 // security policy only allows images from this origin.
+// Collects the images of the post being rendered; reset for every post.
+let rendered: PostImage[] = [];
+
 const marked = new Marked({
   gfm: true,
   renderer: {
@@ -102,6 +118,7 @@ const marked = new Marked({
       const file = join(publicDir, href);
       if (!existsSync(file)) throw new Error(`image ${href}: public${href} does not exist`);
       const { width, height } = imageSize(file);
+      rendered.push({ src: href, alt: text, caption: title || undefined, width, height });
       const caption = title ? `<figcaption>${escapeHtml(title)}</figcaption>` : '';
       return `<figure><img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" width="${width}" height="${height}" loading="lazy" decoding="async">${caption}</figure>\n`;
     },
@@ -169,8 +186,24 @@ export function parsePost(file: string, source: string): Post {
         }
       : undefined,
     markdown,
-    html: marked.parse(markdown, { async: false }),
+    ...render(markdown),
   };
+}
+
+function render(markdown: string) {
+  rendered = [];
+  const html = marked.parse(markdown, { async: false });
+  return { html, images: rendered, wordCount: countWords(markdown) };
+}
+
+/** Counts words of prose: image lines, link targets and Markdown marks are left out. */
+function countWords(markdown: string): number {
+  const text = markdown
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\]\([^)]*\)/g, ' ')
+    .replace(/[#*_>`[\]-]/g, ' ');
+  return text.split(/\s+/).filter(Boolean).length;
 }
 
 let cache: Post[] | undefined;
