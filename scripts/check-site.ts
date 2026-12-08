@@ -125,7 +125,7 @@ async function checkJsonLd() {
 }
 
 async function main() {
-  for (const page of ['/', '/privacy']) {
+  for (const page of ['/', '/privacy', '/blog']) {
     const { response, body } = await get(page);
     check(page, 'status 200', response.status === 200, String(response.status));
     checkHtml(page, body);
@@ -156,6 +156,14 @@ async function main() {
 
   const sitemap = await get('/sitemap.xml');
   check('/sitemap.xml', 'served', sitemap.response.status === 200 && sitemap.body.includes('<urlset'));
+
+  const feed = await get('/blog/feed.xml');
+  check(
+    '/blog/feed.xml',
+    'served as RSS',
+    feed.response.status === 200 && feed.body.includes('<rss') &&
+      (feed.response.headers.get('content-type') ?? '').includes('xml'),
+  );
 
   const llms = await get('/llms.txt');
   check('/llms.txt', 'served', llms.response.status === 200 && llms.body.startsWith('# '));
