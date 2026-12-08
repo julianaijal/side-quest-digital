@@ -80,6 +80,7 @@ export const site = {
     { label: 'Services', href: '#services' },
     { label: 'About', href: '#about' },
     { label: 'Tools', href: '/tools/' },
+    { label: 'Blog', href: '/blog' },
   ],
   navCta: { label: 'Contact', href: '#contact' },
   navLabel: 'Main menu',
