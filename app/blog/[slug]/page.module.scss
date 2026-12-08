@@ -1,0 +1,111 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/layout' as *;
+
+.header {
+  margin-bottom: space(7);
+}
+
+.title {
+  @include h2;
+}
+
+.meta {
+  margin-top: space(2);
+  font-size: $fs-meta;
+  color: $theme-text-3;
+}
+
+// The post body is rendered Markdown, so its elements carry no classes.
+.prose {
+  line-height: $lh-long;
+  color: $theme-text-2;
+
+  :global(h2) {
+    @include h3;
+    margin-top: space(7);
+    margin-bottom: space(3);
+    color: $theme-text;
+  }
+
+  :global(h3) {
+    font-size: $fs-body;
+    font-weight: $fw-semibold;
+    margin-top: space(5);
+    margin-bottom: space(2);
+    color: $theme-text;
+  }
+
+  :global(p),
+  :global(ul),
+  :global(ol),
+  :global(blockquote),
+  :global(pre) {
+    margin-top: space(3);
+  }
+
+  :global(figure) {
+    margin: space(6) 0;
+  }
+
+  :global(figcaption) {
+    margin-top: space(2);
+    font-size: $fs-meta;
+    line-height: $lh-body;
+    color: $theme-text-3;
+  }
+
+  :global(h2 + *),
+  :global(h3 + *) {
+    margin-top: 0;
+  }
+
+  :global(ul),
+  :global(ol) {
+    padding-left: space(5);
+  }
+
+  :global(li + li) {
+    margin-top: space(1);
+  }
+
+  :global(strong) {
+    font-weight: $fw-semibold;
+    color: $theme-text;
+  }
+
+  :global(blockquote) {
+    padding-left: space(4);
+    border-left: 2px solid $theme-accent;
+  }
+
+  :global(code) {
+    font-family: $font-mono;
+    font-size: 0.9em;
+  }
+
+  :global(pre) {
+    padding: space(4);
+    overflow-x: auto;
+    background: $theme-surface;
+    border-radius: $radius-md;
+
+    @include forced-colors-edge;
+  }
+
+  :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: $radius-md;
+  }
+
+  :global(hr) {
+    margin-block: space(7);
+    border: 0;
+    border-top: 1px solid $theme-border-strong;
+  }
+}
+
+.back {
+  margin-top: space(8);
+  font-size: $fs-small;
+}
