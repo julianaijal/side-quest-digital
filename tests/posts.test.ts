@@ -1,0 +1,37 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import { getAllPosts, imageSize } from '../lib/posts.ts';
+
+// lib/posts.ts throws on a malformed post; loading them all is the main check.
+const posts = getAllPosts();
+
+test('every post loads with a title, description and date', () => {
+  for (const post of posts) {
+    assert.ok(post.title && post.description && post.date, post.slug);
+    assert.ok(post.html.length > 0, `${post.slug}: empty body`);
+  }
+});
+
+test('post dates are real calendar dates', () => {
+  for (const post of posts) {
+    for (const date of [post.date, post.updated, post.event?.date].filter(Boolean) as string[]) {
+      assert.equal(new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10), date, `${post.slug}: ${date}`);
+    }
+  }
+});
+
+test('updated is not before date', () => {
+  for (const post of posts) {
+    if (post.updated) assert.ok(post.updated >= post.date, post.slug);
+  }
+});
+
+test('slugs are unique', () => {
+  const slugs = posts.map((post) => post.slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+});
+
+test('image sizes are read from PNG and JPEG headers', () => {
+  assert.deepEqual(imageSize(join(process.cwd(), 'public/icon-192.png')), { width: 192, height: 192 });
+});
