@@ -34,10 +34,11 @@ One page website for Side Quest Digital, the freelance consultancy of Julian Aij
 Posts live at `/blog/<slug>` and are Markdown files in `content/blog/<slug>.md`, rendered at build time by `lib/posts.ts` with `marked`. Pages, feed and sitemap read them through `getPosts()` only, so the source can later move to a CMS.
 
 - The file name is the slug: lower case words joined by hyphens.
-- Frontmatter is plain `key: value` lines (not YAML): `title`, `description` (at most 160 characters) and `date` (`YYYY-MM-DD`) are required; `updated`, `draft: true` and, for event reports, `eventName`, `eventUrl` (https), `eventDate` and `eventLocation` are optional. Unknown keys fail the build.
+- Frontmatter is YAML with flat `key: value` pairs: `title`, `description` (at most 160 characters) and `date` (`YYYY-MM-DD`) are required; `updated`, `draft: true` and, for event reports, `eventName`, `eventUrl` (https), `eventDate` and `eventLocation` are optional. Unknown keys fail the build.
 - No `# ` heading in the body: the page renders the title as the h1. Start sections at `##`.
 - Images go in `public/blog/<slug>/` (the CSP only allows images from the site itself), resized to about 1600 px wide and stripped of metadata. Put each on its own line as `![Alt text](/blog/<slug>/photo.jpg "Caption")`; it becomes a figure with the caption, and width and height are read from the file. Alt text is required; an image inside a sentence fails the build.
 - Drafts show in `npm run dev` and are left out of production builds.
+- Posts and their photos are written in [Pages CMS](https://pagescms.org), configured in `.pages.yml` (keep its fields in step with `lib/posts.ts`). Each save is a commit on `main`, so CI checks it before the deploy runs; a post that breaks a rule fails the build and stays offline. Do not add or edit post content in commits by hand.
 - The copy rules apply to posts too, and a published post may not contain `[placeholders]`.
 - Each post gets its own OG image, an entry in `/blog/feed.xml`, the sitemap and `llms.txt`, and `BlogPosting` JSON-LD (with an `Event` when the event fields are set).
 
