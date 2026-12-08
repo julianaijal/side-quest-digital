@@ -1,0 +1,98 @@
+# Pages CMS (https://pagescms.org): edits the blog posts in content/blog and
+# their photos in public/blog. Every save is a commit on main; CI checks it
+# (copy rules, placeholders, images) before the deploy job runs. The fields
+# match lib/posts.ts, which rejects any other frontmatter key.
+
+media:
+  - name: blog
+    label: Blog photos
+    input: public/blog
+    output: /blog
+    extensions: [jpg, jpeg, png, webp, avif]
+    rename: safe
+    maxsize: 1MB
+    commit:
+      templates:
+        create: 'Add photo {filename} to the blog'
+        update: 'Update photo {filename} on the blog'
+        delete: 'Delete photo {filename} from the blog'
+        rename: 'Rename blog photo {oldFilename} to {newFilename}'
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: content/blog
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    commit:
+      templates:
+        create: 'Add blog post {filename}'
+        update: 'Update blog post {filename}'
+        delete: 'Delete blog post {filename}'
+        rename: 'Rename blog post {oldFilename} to {newFilename}'
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        description: 'One or two sentences for search results and social cards, at most 160 characters.'
+        type: text
+        required: true
+      - name: date
+        label: Published
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updated
+        label: Updated
+        description: 'Only when the post changed in substance after publishing.'
+        type: date
+        default: ''
+        options:
+          format: yyyy-MM-dd
+      - name: draft
+        label: Draft
+        description: 'Drafts show in local development only.'
+        type: boolean
+        default: true
+      - name: eventName
+        label: Event name
+        description: 'For event reports. Leave the event fields empty for other posts.'
+        type: string
+      - name: eventUrl
+        label: Event URL
+        description: 'Starts with `https://`.'
+        type: string
+      - name: eventDate
+        label: Event date
+        type: date
+        default: ''
+        options:
+          format: yyyy-MM-dd
+      - name: eventLocation
+        label: Event location
+        type: string
+      - name: body
+        label: Body
+        description: 'Start headings at Heading 2; the title is the only h1. Put each image on its own line with alt text. For a caption, use **Source** and write `![Alt text](/blog/slug/photo.jpg "Caption")`.'
+        type: rich-text
+        options:
+          media: blog
+
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user
