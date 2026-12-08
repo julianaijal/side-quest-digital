@@ -357,6 +357,25 @@ export const site = {
     ],
   },
 
+  // Copy around the posts. The posts themselves are Markdown files in
+  // content/blog (see lib/posts.ts).
+  blog: {
+    meta: {
+      title: 'Blog · Side Quest Digital',
+      description:
+        'Notes on SEO, AI search and web development by Julian Aijal, including reports from industry events.',
+    },
+    title: 'Blog',
+    intro: 'Notes from my work and from the events I go to.',
+    empty: 'No posts yet.',
+    backLabel: 'Back to the homepage',
+    allPostsLabel: 'All posts',
+    publishedLabel: 'Published',
+    updatedLabel: 'Updated',
+    eventLabel: 'Notes from',
+    feedTitle: 'Side Quest Digital blog',
+  },
+
   // Plain text summary served at /llms.txt.
   llms: {
     // The one canonical bio, reused as the llms.txt intro and as the Person
@@ -366,6 +385,7 @@ export const site = {
       'Julian Aijal is a senior SEO specialist with a frontend development background. He runs Side Quest Digital, a freelance practice in Amsterdam.',
     servicesTitle: 'Services',
     toolsTitle: 'Tools',
+    blogTitle: 'Blog',
     aiSearchTitle: 'AI search',
     contactTitle: 'Contact',
     websiteLabel: 'Website',
