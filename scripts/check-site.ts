@@ -51,6 +51,10 @@ function checkHtml(page: string, html: string) {
   check(page, 'exactly one non empty title', titles.length === 1 && titles[0][1].trim() !== '', `${titles.length} found`);
   check(page, 'meta description', /<meta name="description" content="[^"]+"/i.test(html));
   check(page, 'meta robots', /<meta name="robots" content="[^"]+"/i.test(html));
+  const robotsMeta = html.match(/<meta name="robots" content="([^"]*)"/i)?.[1] ?? '';
+  if (!/noindex/i.test(robotsMeta)) {
+    check(page, 'meta robots allows large image previews', /max-image-preview:large/i.test(robotsMeta));
+  }
 
   const h1s = all(html, /<h1[\s>]/gi).length;
   check(page, 'exactly one h1', h1s === 1, `${h1s} found`);
