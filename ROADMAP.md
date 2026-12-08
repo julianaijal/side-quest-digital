@@ -14,7 +14,6 @@
 - [ ] Optional: ask GitHub Support to purge cached commits from before the email scrub (PR #1)
 
 **Code**
-- [ ] First blog post (Google Benelux Publisher Day 2026) and a Blog link in the main menu
 - [ ] Before a photo goes in: add the Cloudflare Images binding for `next/image`, or serve a pre optimized image
 
 **Verify on the live domain** (from a network without Zscaler)
@@ -22,6 +21,7 @@
 
 ### Done
 
+- [x] First blog post (Google Benelux Publisher Day 2026) and a Blog link in the main menu
 - [x] Blog at `/blog`: Markdown posts rendered at build time, with RSS feed, OG images, sitemap, `llms.txt` and `BlogPosting` JSON-LD
 - [x] Lighthouse mobile on the live domain: 100 for performance, accessibility, best practices and SEO (median of 3 runs, LCP 1.1 s, TBT 70 ms)
 - [x] Rich Results Test: Local business and Organization valid; only the optional `priceRange` and `telephone` missing
