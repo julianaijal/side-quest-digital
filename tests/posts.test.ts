@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { getAllPosts, imageSize } from '../lib/posts.ts';
+import { getAllPosts, imageSize, parsePost } from '../lib/posts.ts';
 
 // lib/posts.ts throws on a malformed post; loading them all is the main check.
 const posts = getAllPosts();
@@ -34,4 +34,32 @@ test('slugs are unique', () => {
 
 test('image sizes are read from PNG and JPEG headers', () => {
   assert.deepEqual(imageSize(join(process.cwd(), 'public/icon-192.png')), { width: 192, height: 192 });
+});
+
+test('frontmatter as Pages CMS writes it is read', () => {
+  const source = [
+    '---',
+    "title: 'A title: with a colon'",
+    'description: >-',
+    '  A long description that the YAML writer',
+    '  folded over two lines.',
+    "date: '2026-12-08'",
+    "updated: ''",
+    'draft: true',
+    'eventName: Some event',
+    '---',
+    'Body text.',
+  ].join('\n');
+  const post = parsePost('cms-post.md', source);
+  assert.equal(post.title, 'A title: with a colon');
+  assert.equal(post.description, 'A long description that the YAML writer folded over two lines.');
+  assert.equal(post.date, '2026-12-08');
+  assert.equal(post.updated, undefined);
+  assert.equal(post.draft, true);
+  assert.equal(post.event?.name, 'Some event');
+});
+
+test('frontmatter keeps rejecting unknown fields and bad dates', () => {
+  assert.throws(() => parsePost('p.md', '---\ntitle: T\ndescription: D\ndate: 2026-12-08\ncover: x\n---\nBody'), /unknown/);
+  assert.throws(() => parsePost('p.md', '---\ntitle: T\ndescription: D\ndate: 8 December\n---\nBody'), /YYYY-MM-DD/);
 });
