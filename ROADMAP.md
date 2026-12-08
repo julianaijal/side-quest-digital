@@ -14,6 +14,7 @@
 - [ ] Optional: ask GitHub Support to purge cached commits from before the email scrub (PR #1)
 
 **Code**
+- [ ] First blog post (Google Benelux Publisher Day 2026) and a Blog link in the main menu
 - [ ] Before a photo goes in: add the Cloudflare Images binding for `next/image`, or serve a pre optimized image
 
 **Verify on the live domain** (from a network without Zscaler)
@@ -21,6 +22,7 @@
 
 ### Done
 
+- [x] Blog at `/blog`: Markdown posts rendered at build time, with RSS feed, OG images, sitemap, `llms.txt` and `BlogPosting` JSON-LD
 - [x] Lighthouse mobile on the live domain: 100 for performance, accessibility, best practices and SEO (median of 3 runs, LCP 1.1 s, TBT 70 ms)
 - [x] Rich Results Test: Local business and Organization valid; only the optional `priceRange` and `telephone` missing
 - [x] 301 from `.nl` and `.tech` (apex and `www`, HTTP and HTTPS) to `https://side-quest-digital.com` in one hop, keeping path and query (a redirect rule for all requests in each zone). Their A and AAAA records point at `192.0.2.1` and `100::` (proxied), with a null MX
@@ -131,6 +133,7 @@ Goal: Julian edits copy without touching code. The site stays static and fast.
 - [ ] Revalidate on publish (on demand revalidation through the OpenNext cache on Cloudflare) instead of fetching on every request.
 - [ ] Run the copy rules test (`tests/content.test.ts`) against CMS content in CI, or validate on save in the CMS.
 - [ ] Draft preview for unpublished changes.
+- [ ] Optionally move blog posts into the CMS too: swap the source behind `getPosts()` in `lib/posts.ts`.
 
 ## Later ideas
 
