@@ -4,14 +4,8 @@
 
 ### Next up
 
-**Julian (accounts, DNS and content)**
-- [ ] `side-quest-digital.online`: registry `serverHold`, resolve with TransIP (likely an unverified registrant email), then add to Cloudflare and redirect
+**Content**
 - [ ] Photo of Julian plus alt text. The photo block is hidden until `about.photo` in `content/site.ts` is set
-- [ ] Gmail "Send mail as" for the domain address, so replies come from the business address
-- [ ] Google account on the domain address, for client Google Docs
-- [ ] GitHub: "Keep my email addresses private" and a `noreply` commit email
-- [ ] Connect the website specification MCP as a claude.ai custom connector (Settings, Connectors), so every Claude session can look up the rules. The URL is the repository variable `SPEC_MCP_URL`
-- [ ] Optional: ask GitHub Support to purge cached commits from before the email scrub (PR #1)
 
 **Code**
 - [ ] First blog post (Google Benelux Publisher Day 2026) and a Blog link in the main menu
@@ -40,7 +34,7 @@
 - [x] CI: lint, typecheck, tests, build and `check:site` on every pull request; weekly live site check and specification watch that open issues
 - [x] Security, cache and discovery headers; skip link; styled 404; web app manifest with maskable icon; `security.txt`; Global Privacy Control
 - [x] Homepage in the Night Reef design: hero with side path, five services, about, contact, footer (desktop, 390 and 320 checked)
-- [x] English copy, real details (in SEO since 2011, LinkedIn, KVK), email shown as `julian [@] side-quest-digital.com` and scrubbed from git history
+- [x] English copy, real details (in SEO since 2011, LinkedIn, KVK), email shown as `julian [@] side-quest-digital.com`
 - [x] SEO basics: metadata, JSON-LD, sitemap, robots, `llms.txt`, OG image, favicon
 - [x] OpenNext and Wrangler config with `preview` and `deploy` scripts. Behind Zscaler, set `NODE_EXTRA_CA_CERTS` to the Zscaler root CA first.
 - [x] Nameservers of `.com`, `.nl` and `.tech` at TransIP point to Cloudflare
@@ -146,7 +140,6 @@ From the Night Reef design, left out of the first version on purpose:
 
 - [ ] Bring back the Process section (`components/Steps`, copy in `site.steps`) once there is a real way of working to show
 
-- [ ] Employer and project logos in the about section. Pros: instant recognition (DPG Media, TNW, TEDxAmsterdam), stronger E-E-A-T, common on freelancer sites. Cons: DPG Media is a current employer (not "previously at"), logo use needs their OK, logos on a dark theme need monochrome treatment, and the line between employer logos and client logos blurs if SQD grows. Decision: text mentions are live now; revisit logos once the photo is in and the about section layout is final
 - [ ] Subpages (for example case descriptions without client names, or articles), with View Transitions between pages
 - [ ] Cookieless analytics, if wanted
 - [ ] Cloudflare Zaraz instead of Google Tag Manager, for a Lighthouse performance score of 100. GTM (about 180 KB, one long task) is the only thing between the site and 100: without it the page scores 100 even at 10x CPU slowdown. Rebuild the GTM container in Zaraz and pass the cookie bar choice to Zaraz consent. Then raise the performance minimum in `scripts/check-lighthouse.ts` to 100
