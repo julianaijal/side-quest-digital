@@ -4,13 +4,14 @@ description: >-
   Google still sends billions of clicks to the open web. At Google Benelux
   Publisher Day in Amsterdam, the real question was who gets them next.
 date: 2026-12-08
+updated: ""
 draft: true
 eventName: Google Benelux Publisher Day 2026
 eventUrl: https://rsvp.withgoogle.com/events/benelux-pubday-2026
 eventDate: 2026-12-08
 eventLocation: Amsterdam
 ---
-44,393. That is how many clicks Google sends to the open web every second, by Barry Adams' count. I was in the room in Amsterdam when he put the number on screen, as a correction to a story publishers have been telling themselves all year: that search is over, and AI answers will take what is left.
+Roughly 44,000. That is how many clicks Google sends to the open web every second, by Barry Adams' estimate. I was in the room in Amsterdam when he put the number on screen, as a correction to a story publishers have been telling themselves all year: that search is over, and AI answers will take what is left.
 
 The clicks are not gone. But by the end of Google Benelux Publisher Day it was clear they are moving, and the talks that mattered most were all, in one way or another, about where to.
 
@@ -18,9 +19,9 @@ The clicks are not gone. But by the end of Google Benelux Publisher Day it was c
 
 ## Search: the click goes to the source you chose
 
-Barry Adams consults news publishers on SEO and audience growth at [Polemic Digital](https://www.polemicdigital.com/), and he likes to do the math out loud. About 5 trillion Google searches a year. 38% end in a click, three quarters of those go to the open web. That is 28% of all searches, roughly 1.4 trillion clicks a year. His traffic chart put google.com miles ahead of chatgpt.com. Smaller than it was, still bigger than anything else.
+Barry Adams consults news publishers on SEO and audience growth at [Polemic Digital](https://www.polemicdigital.com/), and he likes to do the math out loud. Google says it handles more than 5 trillion searches a year. On his slide, 38% of them end in a click and three quarters of those clicks go to the open web. That makes about 28% of all searches, or roughly 1.4 trillion clicks a year by his back of the envelope math. His traffic chart put google.com miles ahead of chatgpt.com. Still bigger than anything else.
 
-Then he turned the reassurance into a warning. His formula was three lines long: chase loyalty, not traffic. Journalism first, SEO second. Optimize for engagement, with explainers and background that keep readers for a second and third article. And his slide on Google's new loyalty features, like preferred sources and subscription linking, was the most honest thing I saw all day.
+Then he turned the reassurance into a warning. His formula was three lines long: chase loyalty, not traffic. Journalism first, SEO second. Optimize for engagement, with explainers and background that keep readers for a second and third article. And his slide on what he calls Google's audience loyalty features, like preferred sources in Top Stories and Subscription Linking, was the most honest thing I saw all day.
 
 ![Barry Adams on stage next to a slide titled These are audience loyalty features, ending with: your challenge is to become a source worth reading](/blog/google-benelux-publisher-day-2026/barry-adams.jpg "Barry Adams: loyalty features keep the readers you have. They won't win you new ones.")
 
@@ -28,23 +29,23 @@ They help you stay visible to people who already like you. They won't win you ne
 
 ## YouTube: people come looking for you
 
-The YouTube session told the same story from another platform. Fleur van den Putten, who works with news and podcast partners at YouTube, showed that people there do not stumble on news the way they do in a social feed. Citing the [Reuters Institute Digital News Report 2026](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026) and the Dutch Media Authority, 55% of YouTube news consumers come intentionally for news. Among 18 to 24 year olds it is 58%, among Dutch 18 to 34 year olds 50%.
+The YouTube session told the same story from another platform. Fleur van den Putten, who works with news and podcast partners at YouTube, showed that people there do not stumble on news the way they do in a social feed. Across all markets in the [Reuters Institute Digital News Report 2026](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026), 55% of YouTube news users say they come to the platform intentionally for news, and 58% of 18 to 24 year olds call it a useful way to get news. In the Dutch edition, published by the Commissariaat voor de Media (Dutch Media Authority), 50% of YouTube users aged 18 to 34 use it deliberately as a news platform.
 
 They come on purpose, and they go deep. That is why her advice leaned on the archive (current events revive older stories) as much as on Shorts, long explainers and podcasts.
 
 ![A panel on stage with Fleur van den Putten of YouTube, Koen Koopman of Nieuwsuur and Albert Biondina of De Wijsneuzen, under a slide reading Nieuwsuur x De Wijsneuzen](/blog/google-benelux-publisher-day-2026/youtube-panel.jpg "A public broadcaster and a creator channel on one stage: Koen Koopman of Nieuwsuur and Albert Biondina of De Wijsneuzen, with Fleur van den Putten of YouTube.")
 
-The panel that followed put a public broadcaster next to a creator channel and found they agree on more than you would expect. Koen Koopman of Nieuwsuur: YouTube does not have to mean short; long form works. Albert Biondina of De Wijsneuzen: you get further with faces people know. Two very different newsrooms, one shared asset. People who come back for them by name.
+The panel that followed put a public broadcaster next to a creator channel and found they agree on more than you would expect. Koen Koopman of Nieuwsuur: YouTube does not have to mean short; long form works. Albert Biondina of De Wijsneuzen: you get further with faces people know. Two very different makers, one shared asset. People who come back for them by name.
 
 ## Agents: become the source the machine has to ask
 
-Ezra Eeman, Director of AI and Innovation at the [World Association of News Publishers](https://wan-ifra.org/), looked furthest ahead. We went from navigating the web ourselves, to delegating to AI, to agents that act before we ask. In that world, a page is not where the value sits.
+Ezra Eeman, Director of AI in Media at the [World Association of News Publishers](https://wan-ifra.org/), who joined in October after three years as director of strategy and innovation at NPO, looked furthest ahead. We went from navigating the web ourselves, to delegating to AI, to agents that act before we ask. In that world, a page is not where the value sits.
 
 ![Ezra Eeman presenting a slide titled From pages to functions, with content, metadata and rights feeding a service layer that serves AI assistants, agents, search and commerce](/blog/google-benelux-publisher-day-2026/pages-to-functions.jpg "Ezra Eeman: pages become functions, content becomes a service.")
 
-From pages to functions, his slide said. Content, metadata and rights go into a service layer, such as an MCP server, that assistants and agents can call: search the archive, get a trusted answer, fetch live context, subscribe. Reuters already runs one.
+From pages to functions, his slide said. Content, metadata and rights go into a service layer, such as an MCP server, that assistants and agents can call: search the archive, get a trusted answer, fetch live context, subscribe. Reuters already runs one: since July 2026, its News Agency customers can connect their own AI agents to the Reuters content they subscribe to through an MCP server.
 
-His most striking numbers came from the citations in ChatGPT and AI Mode. News and publishers were the largest category, about a third of everything cited, and half of the cited news was no more than 11 months old. The machines that are supposed to replace publishers turn out to depend on them, and on fresh work in particular. Turning that into money is another matter, and he was candid that nobody has cracked it yet.
+The most striking numbers on his slides came from the citations in ChatGPT and AI Mode. In the analysis he showed, news and publishers were the largest category, 36.9% of citations in ChatGPT and 34.5% in AI Mode. And in Muck Rack's December 2025 study of more than a million links cited by ChatGPT, Gemini, Claude and Perplexity, half of all citations were no more than 11 months old. The machines that are supposed to replace publishers turn out to depend on them, and on fresh work in particular. Turning that into money is another matter, and he was candid that nobody has cracked it yet.
 
 ## What I would do with this
 
