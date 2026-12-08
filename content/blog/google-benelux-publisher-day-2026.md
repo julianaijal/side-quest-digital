@@ -5,7 +5,7 @@ description: >-
   Publisher Day in Amsterdam, the real question was who gets them next.
 date: 2026-12-08
 updated: ""
-draft: true
+draft: false
 eventName: Google Benelux Publisher Day 2026
 eventUrl: https://rsvp.withgoogle.com/events/benelux-pubday-2026
 eventDate: 2026-12-08
