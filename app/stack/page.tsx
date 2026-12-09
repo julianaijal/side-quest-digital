@@ -79,24 +79,24 @@ export default async function Stack() {
                     </div>
                   </dl>
                   {stats.byCountry.length > 0 && (
-                    <div className={styles.countries}>
+                    <div className={styles.breakdown}>
                       <h3 className={styles.statLabel}>{stack.stats.countryListLabel}</h3>
-                      <ol className={styles.countryList}>
+                      <ol className={styles.breakdownList}>
                         {stats.byCountry.slice(0, TOP_COUNTRIES).map(({ code, requests }) => (
-                          <li key={code} className={styles.country}>
+                          <li key={code} className={styles.breakdownRow}>
                             <span>{countryNames.of(code) ?? code}</span>
-                            <span className={styles.countryCount}>
+                            <span className={styles.breakdownCount}>
                               {numberFormat.format(requests)}
                             </span>
                           </li>
                         ))}
                         {stats.byCountry.length > TOP_COUNTRIES && (
-                          <li className={styles.country}>
+                          <li className={styles.breakdownRow}>
                             <span>
                               {stack.stats.otherCountriesLabel} (
                               {stats.byCountry.length - TOP_COUNTRIES})
                             </span>
-                            <span className={styles.countryCount}>
+                            <span className={styles.breakdownCount}>
                               {numberFormat.format(
                                 stats.byCountry
                                   .slice(TOP_COUNTRIES)

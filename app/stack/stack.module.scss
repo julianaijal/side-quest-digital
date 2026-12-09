@@ -156,17 +156,17 @@
   color: $theme-text-3;
 }
 
-.countries {
+.breakdown {
   margin-top: space(6);
 }
 
-.countryList {
+.breakdownList {
   margin-top: space(3);
   list-style: none;
   padding: 0;
 }
 
-.country {
+.breakdownRow {
   display: flex;
   justify-content: space-between;
   gap: space(4);
@@ -176,7 +176,7 @@
   color: $theme-text-2;
 }
 
-.countryCount {
+.breakdownCount {
   color: $theme-text;
   font-variant-numeric: tabular-nums;
 }
