@@ -14,6 +14,8 @@ export type CloudflareStats = {
   // Requests from bots Cloudflare has verified, per category, over the
   // last crawlerDays days. Empty when that query fails.
   crawlers: CrawlerRequests[];
+  // Verified crawler requests per day and group, oldest day first.
+  crawlerDaily: CrawlerDay[];
   crawlerDays: number;
 };
 
@@ -108,20 +110,35 @@ async function fetchWindows(token: string, zoneTag: string): Promise<Windows | n
   return { since: oldest > SINCE ? oldest : SINCE, crawlerSince, crawlerDays };
 }
 
+export type CrawlerGroup = 'ai' | 'search' | 'other';
+
+export type CrawlerDay = { date: string } & Record<CrawlerGroup, number>;
+
+// Cloudflare's verified bot categories, folded into three groups for the
+// trend chart. Anything not named here counts as other.
+const crawlerGroups: Record<string, CrawlerGroup> = {
+  'AI Search': 'ai',
+  'AI Crawler': 'ai',
+  'AI Assistant': 'ai',
+  'Search Engine Crawler': 'search',
+};
+
 // Cloudflare verifies known bots and sorts them into categories such as
 // Search Engine Crawler or AI Crawler. Requests without a category are
-// people and unverified bots, so they are left out.
+// people and unverified bots, so they are left out. Returns the totals per
+// category and, for the trend chart, the requests per day per group, with
+// days without requests filled in as zero.
 async function fetchCrawlers(
   token: string,
   zoneTag: string,
   since: string,
-): Promise<CrawlerRequests[] | null> {
+): Promise<{ totals: CrawlerRequests[]; daily: CrawlerDay[] } | null> {
   type Crawlers = {
     viewer?: {
       zones?: Array<{
         httpRequestsAdaptiveGroups?: Array<{
           count: number;
-          dimensions: { verifiedBotCategory: string };
+          dimensions: { date: string; verifiedBotCategory: string };
         }>;
       }>;
     };
@@ -132,12 +149,12 @@ async function fetchCrawlers(
       viewer {
         zones(filter: { zoneTag: $zoneTag }) {
           httpRequestsAdaptiveGroups(
-            limit: 100
+            limit: 5000
             filter: { datetime_geq: $since, verifiedBotCategory_neq: "" }
-            orderBy: [count_DESC]
+            orderBy: [date_ASC]
           ) {
             count
-            dimensions { verifiedBotCategory }
+            dimensions { date verifiedBotCategory }
           }
         }
       }
@@ -147,9 +164,29 @@ async function fetchCrawlers(
   if (!data) return null;
   const groups = data.viewer?.zones?.[0]?.httpRequestsAdaptiveGroups;
   if (!groups) return warn('crawlers', 'no crawler data returned');
-  return groups
-    .filter((g) => g.dimensions.verifiedBotCategory)
-    .map((g) => ({ category: g.dimensions.verifiedBotCategory, requests: g.count }));
+
+  const totals = new Map<string, number>();
+  const days = new Map<string, CrawlerDay>();
+  const first = since.slice(0, 10);
+  const today = new Date().toISOString().slice(0, 10);
+  for (let day = new Date(`${first}T00:00:00Z`); ; day.setUTCDate(day.getUTCDate() + 1)) {
+    const date = day.toISOString().slice(0, 10);
+    if (date > today) break;
+    days.set(date, { date, ai: 0, search: 0, other: 0 });
+  }
+  for (const { count, dimensions } of groups) {
+    const { date, verifiedBotCategory: category } = dimensions;
+    if (!category) continue;
+    totals.set(category, (totals.get(category) ?? 0) + count);
+    const day = days.get(date);
+    if (day) day[crawlerGroups[category] ?? 'other'] += count;
+  }
+  return {
+    totals: Array.from(totals, ([category, requests]) => ({ category, requests })).sort(
+      (a, b) => b.requests - a.requests,
+    ),
+    daily: Array.from(days.values()),
+  };
 }
 
 async function fetchTraffic(
@@ -223,7 +260,13 @@ export async function getCloudflareStats(): Promise<CloudflareStats | null> {
       crawlerSince ? fetchCrawlers(token, zoneId, crawlerSince) : null,
     ]);
     if (!traffic) return null;
-    return { ...traffic, since, crawlers: crawlers ?? [], crawlerDays };
+    return {
+      ...traffic,
+      since,
+      crawlers: crawlers?.totals ?? [],
+      crawlerDaily: crawlers?.daily ?? [],
+      crawlerDays,
+    };
   } catch (error) {
     return warn('request', error instanceof Error ? error.message : String(error));
   }
