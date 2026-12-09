@@ -369,6 +369,16 @@ export const site = {
         },
       ],
     },
+    stats: {
+      title: 'Traffic',
+      intro:
+        'These numbers count every edge request, whether the visitor allowed analytics or not. They refresh on every deploy.',
+      sinceLabel: 'Since',
+      requestsLabel: 'requests',
+      countriesLabel: 'countries',
+      pendingNote:
+        'Live numbers appear here once the Cloudflare Analytics token is added as a CI secret.',
+    },
     palette: {
       title: 'Palette',
       intro:
