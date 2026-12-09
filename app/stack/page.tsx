@@ -75,7 +75,7 @@ export default async function Stack() {
                     </div>
                     <div className={styles.statBlock}>
                       <dt className={styles.statLabel}>{stack.stats.countriesLabel}</dt>
-                      <dd className={styles.statValue}>{stats.countries.length}</dd>
+                      <dd className={styles.statValue}>{stats.byCountry.length}</dd>
                     </div>
                   </dl>
                   {stats.byCountry.length > 0 && (
