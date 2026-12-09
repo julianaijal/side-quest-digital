@@ -4,12 +4,14 @@
 //
 //   node scripts/check-lighthouse.ts http://localhost:3000
 //
-// Keeps the median run as lighthouse.report.html and lighthouse.report.json.
+// Keeps the median run as lighthouse.report.html and lighthouse.report.json,
+// and writes its scores, metrics and page weight to lighthouse.summary.json
+// for the Stack page.
 // Exits 1 when a score is below its minimum and prints a Markdown report with
 // the failing audits, so CI can add it to the job summary.
 
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const url = process.argv[2] ?? 'http://localhost:3000';
 const runs = 3;
@@ -25,7 +27,14 @@ const minimums: Record<string, number> = {
 
 const metrics = ['first-contentful-paint', 'largest-contentful-paint', 'total-blocking-time', 'cumulative-layout-shift'];
 
-type Audit = { title: string; score: number | null; scoreDisplayMode: string; displayValue?: string };
+type Audit = {
+  title: string;
+  score: number | null;
+  scoreDisplayMode: string;
+  displayValue?: string;
+  numericValue?: number;
+  details?: { items?: unknown[] };
+};
 type Report = {
   categories: Record<string, { title: string; score: number; auditRefs: { id: string; weight: number }[] }>;
   audits: Record<string, Audit>;
@@ -70,6 +79,31 @@ for (const { index } of reports) {
 }
 const report = median.report;
 const performanceScores = reports.map(({ report }) => Math.round(report.categories.performance.score * 100));
+
+const categoryScore = (id: string) => Math.round(report.categories[id].score * 100);
+const value = (id: string) => report.audits[id].numericValue ?? 0;
+writeFileSync(
+  'lighthouse.summary.json',
+  `${JSON.stringify(
+    {
+      date: new Date().toISOString(),
+      runs,
+      scores: {
+        performance: categoryScore('performance'),
+        accessibility: categoryScore('accessibility'),
+        bestPractices: categoryScore('best-practices'),
+        seo: categoryScore('seo'),
+      },
+      lcpMs: Math.round(value('largest-contentful-paint')),
+      tbtMs: Math.round(value('total-blocking-time')),
+      cls: Number(value('cumulative-layout-shift').toFixed(3)),
+      totalBytes: Math.round(value('total-byte-weight')),
+      requests: report.audits['network-requests'].details?.items?.length ?? 0,
+    },
+    null,
+    2,
+  )}\n`,
+);
 
 const lines: string[] = [
   `## Lighthouse for ${url}\n`,
