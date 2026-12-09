@@ -374,7 +374,7 @@ export const site = {
       intro:
         'What Cloudflare sees at the edge, without cookies and whether the visitor allowed analytics or not. Bots count too, so these are not visitor numbers. They refresh on every deploy.',
       sinceLabel: 'Since',
-      pageViewsLabel: 'page views',
+      pageViewsLabel: 'pages served',
       requestsLabel: 'requests',
       countriesLabel: 'countries',
       countryListLabel: 'Requests by country',
