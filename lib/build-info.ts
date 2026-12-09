@@ -46,3 +46,28 @@ export function getLastCommitDate(): string | null {
     return null;
   }
 }
+
+export type Commit = { sha: string; date: string; subject: string };
+
+// The last few commits on the current branch, read from git at build time.
+// CI checks out the full history (fetch-depth 0) so the production build
+// sees more than the latest commit. Returns an empty array when git is not
+// available or the history is shallow.
+export function getRecentCommits(limit = 10): Commit[] {
+  try {
+    const out = execFileSync(
+      'git',
+      ['log', `-${limit}`, '--no-merges', `--format=%H%x1f%cI%x1f%s`],
+      { encoding: 'utf8' },
+    );
+    return out
+      .split('\n')
+      .filter((line) => line.length > 0)
+      .map((line) => {
+        const [sha, date, subject] = line.split('\x1f');
+        return { sha, date, subject };
+      });
+  } catch {
+    return [];
+  }
+}
