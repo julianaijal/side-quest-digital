@@ -6,7 +6,7 @@ import { getAllPosts } from '../lib/posts.ts';
 // Literal code samples that are shown as code, not as copy.
 const codePaths = new Set(['snippets.robots', 'snippets.component']);
 // Keys that hold identifiers, not visible copy.
-const idKeys = new Set(['id', 'slug', 'snippet', 'domain', 'emailUser', 'emailDomain', 'personalSite']);
+const idKeys = new Set(['id', 'slug', 'snippet', 'domain', 'emailUser', 'emailDomain', 'personalSite', 'workflow', 'jobs']);
 // Compound words that require a hyphen and have no single word form.
 const allowedHyphenated = new Set(['in-house']);
 
