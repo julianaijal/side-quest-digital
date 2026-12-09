@@ -13,7 +13,7 @@ const sinceFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'num
 const countryNames = new Intl.DisplayNames('en-US', { type: 'region' });
 
 // The busiest countries get a row each; the rest share one row.
-const TOP_COUNTRIES = 10;
+const TOP_COUNTRIES = 5;
 
 const versions: Record<string, string> = {
   ...packageJson.dependencies,
@@ -70,6 +70,10 @@ export default async function Stack() {
                 <>
                   <dl className={styles.stats}>
                     <div className={styles.statBlock}>
+                      <dt className={styles.statLabel}>{stack.stats.pageViewsLabel}</dt>
+                      <dd className={styles.statValue}>{numberFormat.format(stats.pageViews)}</dd>
+                    </div>
+                    <div className={styles.statBlock}>
                       <dt className={styles.statLabel}>{stack.stats.requestsLabel}</dt>
                       <dd className={styles.statValue}>{numberFormat.format(stats.requests)}</dd>
                     </div>
@@ -78,6 +82,27 @@ export default async function Stack() {
                       <dd className={styles.statValue}>{stats.byCountry.length}</dd>
                     </div>
                   </dl>
+                  <p className={styles.sinceMeta}>
+                    {stack.stats.sinceLabel} {sinceFormat.format(new Date(stats.since))}
+                  </p>
+                  {stats.crawlers.length > 0 && (
+                    <div className={styles.breakdown}>
+                      <h3 className={styles.statLabel}>
+                        {stack.stats.crawlersLabel.replace('{days}', String(stats.crawlerDays))}
+                      </h3>
+                      <p className={styles.breakdownNote}>{stack.stats.crawlersNote}</p>
+                      <ol className={styles.breakdownList}>
+                        {stats.crawlers.map(({ category, requests }) => (
+                          <li key={category} className={styles.breakdownRow}>
+                            <span>{category}</span>
+                            <span className={styles.breakdownCount}>
+                              {numberFormat.format(requests)}
+                            </span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
                   {stats.byCountry.length > 0 && (
                     <div className={styles.breakdown}>
                       <h3 className={styles.statLabel}>{stack.stats.countryListLabel}</h3>
@@ -108,9 +133,6 @@ export default async function Stack() {
                       </ol>
                     </div>
                   )}
-                  <p className={styles.sinceMeta}>
-                    {stack.stats.sinceLabel} {sinceFormat.format(new Date(stats.since))}
-                  </p>
                 </>
               ) : (
                 <p className={styles.pending}>{stack.stats.pendingNote}</p>
