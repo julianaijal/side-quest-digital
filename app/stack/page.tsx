@@ -209,24 +209,6 @@ export default async function Stack() {
                   <p className={styles.sinceMeta}>
                     {stack.stats.sinceLabel} {sinceFormat.format(new Date(stats.since))}
                   </p>
-                  {stats.crawlers.length > 0 && (
-                    <div className={styles.breakdown}>
-                      <h3 className={styles.statLabel}>
-                        {stack.stats.crawlersLabel.replace('{days}', String(stats.crawlerDays))}
-                      </h3>
-                      <p className={styles.breakdownNote}>{stack.stats.crawlersNote}</p>
-                      <ol className={styles.breakdownList}>
-                        {stats.crawlers.map(({ category, requests }) => (
-                          <li key={category} className={styles.breakdownRow}>
-                            <span>{category}</span>
-                            <span className={styles.breakdownCount}>
-                              {numberFormat.format(requests)}
-                            </span>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
-                  )}
                   {stats.crawlerDaily.length > 1 && (
                     <div className={styles.breakdown}>
                       <CrawlerTrend days={stats.crawlerDaily} copy={stack.stats} />
