@@ -87,6 +87,28 @@ export default async function Stack() {
               </dl>
             </div>
           </section>
+          <section className={styles.section}>
+            <h2 className={styles.heading}>{stack.palette.title}</h2>
+            <div className={styles.body}>
+              <p className={styles.text}>{stack.palette.intro}</p>
+              <ul className={styles.palette}>
+                {stack.palette.items.map((item) => (
+                  <li key={item.name} className={styles.swatch}>
+                    <div
+                      className={styles.swatchColor}
+                      style={{ backgroundColor: item.hex }}
+                      aria-hidden="true"
+                    />
+                    <div className={styles.swatchMeta}>
+                      <span className={styles.swatchName} lang="nl">{item.name}</span>
+                      <span className={styles.swatchHex}>{item.hex}</span>
+                    </div>
+                    <p className={styles.swatchWhat}>{item.what}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
         </div>
         <p className={styles.back}>
           <Link href="/">{stack.backLabel}</Link>
