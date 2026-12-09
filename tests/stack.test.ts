@@ -30,3 +30,30 @@ test('the Stack page only lists structured data types the site emits', () => {
     for (const type of types) assert.ok(emitted.has(type), `${where}: ${type} is not in the source`);
   }
 });
+
+// The job names of a workflow file: the keys indented once under "jobs:".
+function workflowJobs(file: string): string[] {
+  const source = readFileSync(join('.github/workflows', file), 'utf8');
+  const jobsBlock = source.split(/^jobs:\s*$/m)[1] ?? '';
+  return [...jobsBlock.matchAll(/^ {2}([a-z0-9-]+):\s*$/gm)].map(([, name]) => name);
+}
+
+test('the Stack page automation list covers every workflow job', () => {
+  const listed = new Set(
+    site.stack.automations.items.flatMap((item) =>
+      'workflow' in item ? item.jobs.map((job) => `${item.workflow}#${job}`) : [],
+    ),
+  );
+  const files = readdirSync('.github/workflows').filter((file) => /\.ya?ml$/.test(file));
+  const actual = new Set(files.flatMap((file) => workflowJobs(file).map((job) => `${file}#${job}`)));
+  for (const job of actual) assert.ok(listed.has(job), `${job} is not on the Stack page`);
+  for (const job of listed) assert.ok(actual.has(job), `${job} is on the Stack page but not in .github/workflows`);
+});
+
+test('the Stack page only lists packages the site depends on', () => {
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+  for (const { pkg: name } of site.stack.packages.items) {
+    assert.ok(name in deps, `${name} is not in package.json`);
+  }
+});
