@@ -403,7 +403,7 @@ export const site = {
         'No UI library, animation library or icon package.',
         'No ads, no affiliate links, no sponsored content.',
         'No dark patterns in the cookie bar. Decline is a plain button, same weight as Allow.',
-        'No invented stats. Numbers on this site are either placeholders or real.',
+        'No invented stats or scores. Any missing number stays in brackets until it is replaced with a real one.',
       ],
     },
     packages: {
