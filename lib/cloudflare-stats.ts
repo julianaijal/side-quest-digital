@@ -4,6 +4,8 @@ export type CountryRequests = { code: string; requests: number };
 
 export type CloudflareStats = {
   requests: number;
+  // HTML responses only, so images, scripts and styles do not count.
+  pageViews: number;
   // Requests per country, most requests first.
   byCountry: CountryRequests[];
   since: string;
@@ -90,13 +92,14 @@ async function fetchTraffic(
   token: string,
   zoneTag: string,
   since: string,
-): Promise<{ requests: number; byCountry: CountryRequests[] } | null> {
+): Promise<{ requests: number; pageViews: number; byCountry: CountryRequests[] } | null> {
   type Traffic = {
     viewer?: {
       zones?: Array<{
         httpRequests1dGroups?: Array<{
           sum: {
             requests: number;
+            pageViews: number;
             countryMap: Array<{ clientCountryName: string; requests: number }>;
           };
         }>;
@@ -109,7 +112,7 @@ async function fetchTraffic(
       viewer {
         zones(filter: { zoneTag: $zoneTag }) {
           httpRequests1dGroups(limit: 1000, filter: { date_geq: $since }) {
-            sum { requests countryMap { clientCountryName requests } }
+            sum { requests pageViews countryMap { clientCountryName requests } }
           }
         }
       }
@@ -120,9 +123,11 @@ async function fetchTraffic(
   const days = data.viewer?.zones?.[0]?.httpRequests1dGroups;
   if (!days) return warn('traffic', 'no daily data returned');
   let requests = 0;
+  let pageViews = 0;
   const perCountry = new Map<string, number>();
   for (const day of days) {
     requests += day.sum.requests;
+    pageViews += day.sum.pageViews;
     for (const { clientCountryName: code, requests: count } of day.sum.countryMap) {
       if (code && code.length === 2 && code !== 'XX') {
         perCountry.set(code, (perCountry.get(code) ?? 0) + count);
@@ -132,7 +137,7 @@ async function fetchTraffic(
   const byCountry = Array.from(perCountry, ([code, count]) => ({ code, requests: count })).sort(
     (a, b) => b.requests - a.requests || a.code.localeCompare(b.code),
   );
-  return { requests, byCountry };
+  return { requests, pageViews, byCountry };
 }
 
 // Discover the zone id from the site's hostname, then query the
