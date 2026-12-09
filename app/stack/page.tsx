@@ -109,6 +109,22 @@ export default async function Stack() {
               </ul>
             </div>
           </section>
+          <section className={styles.section}>
+            <h2 className={styles.heading}>{stack.credits.title}</h2>
+            <div className={styles.body}>
+              <p className={styles.text}>{stack.credits.intro}</p>
+              <dl className={styles.packages}>
+                {stack.credits.items.map((item) => (
+                  <div key={item.name} className={styles.package}>
+                    <dt className={styles.packageName}>
+                      <span className={styles.packageCode}>{item.name}</span>
+                    </dt>
+                    <dd className={styles.packageWhat}>{item.what}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
         </div>
         <p className={styles.back}>
           <Link href="/">{stack.backLabel}</Link>
