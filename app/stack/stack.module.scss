@@ -239,6 +239,20 @@
   font-size: $fs-small;
 }
 
+.securityValue {
+  display: block;
+  margin-top: space(2);
+  padding: space(2) space(3);
+  background: $theme-inset;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: $fs-small;
+  color: $theme-text-2;
+  line-height: $lh-body;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
 .changelog {
   display: flex;
   flex-direction: column;
