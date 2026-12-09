@@ -1,8 +1,12 @@
 import { site } from '@/content/site';
 
+export type CountryRequests = { code: string; requests: number };
+
 export type CloudflareStats = {
   requests: number;
   countries: string[];
+  // Requests per country, most requests first.
+  byCountry: CountryRequests[];
   since: string;
 };
 
@@ -87,7 +91,7 @@ async function fetchTraffic(
   token: string,
   zoneTag: string,
   since: string,
-): Promise<{ requests: number; countries: string[] } | null> {
+): Promise<{ requests: number; countries: string[]; byCountry: CountryRequests[] } | null> {
   type Traffic = {
     viewer?: {
       zones?: Array<{
@@ -117,14 +121,19 @@ async function fetchTraffic(
   const days = data.viewer?.zones?.[0]?.httpRequests1dGroups;
   if (!days) return warn('traffic', 'no daily data returned');
   let requests = 0;
-  const countries = new Set<string>();
+  const perCountry = new Map<string, number>();
   for (const day of days) {
     requests += day.sum.requests;
-    for (const { clientCountryName: code } of day.sum.countryMap) {
-      if (code && code.length === 2 && code !== 'XX') countries.add(code);
+    for (const { clientCountryName: code, requests: count } of day.sum.countryMap) {
+      if (code && code.length === 2 && code !== 'XX') {
+        perCountry.set(code, (perCountry.get(code) ?? 0) + count);
+      }
     }
   }
-  return { requests, countries: Array.from(countries).sort() };
+  const byCountry = Array.from(perCountry, ([code, count]) => ({ code, requests: count })).sort(
+    (a, b) => b.requests - a.requests || a.code.localeCompare(b.code),
+  );
+  return { requests, countries: Array.from(perCountry.keys()).sort(), byCountry };
 }
 
 // Discover the zone id from the site's hostname, then query the
