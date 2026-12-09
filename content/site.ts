@@ -436,6 +436,9 @@ export const site = {
       },
       weightLabel: 'Page weight',
       weightNote: '{size} in {requests} requests',
+      carbonLabel: 'CO₂ per view',
+      carbonNote:
+        'Green hosted on Cloudflare, so the estimate uses the renewable multiplier of the Sustainable Web Design model.',
       fieldLabel: 'Real users',
       fieldNote:
         'Chrome UX Report: the 75th percentile of real Chrome visits in the 28 days up to {date}, on all devices.',
