@@ -477,6 +477,7 @@ export const site = {
         { name: 'ai.robots.txt', what: 'The crowdsourced list of AI crawlers the AI crawler policy tool relies on.' },
         { name: 'web.dev and Baseline', what: 'The reference for what counts as a modern web platform feature.' },
         { name: 'Lighthouse', what: 'The performance, accessibility and SEO audit CI runs against every build.' },
+        { name: 'specification.website', what: 'The website specification this site is checked against every week.' },
       ],
     },
     principles: {
