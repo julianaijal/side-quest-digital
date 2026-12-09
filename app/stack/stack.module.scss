@@ -42,6 +42,12 @@
   color: $theme-text-3;
 }
 
+.deployed {
+  margin-top: space(1);
+  font-size: $fs-meta;
+  color: $theme-text-3;
+}
+
 .sections {
   display: flex;
   flex-direction: column;
@@ -131,6 +137,18 @@
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   gap: space(5);
   margin-top: space(5);
+}
+
+.scores {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  & + .breakdownList {
+    margin-top: space(5);
+  }
+
+  @include below($bp-sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .statBlock {
