@@ -380,6 +380,19 @@ export const site = {
         { name: 'Zand', hex: '#E9B96E', what: 'The call to action button and the quest marker. Used sparingly.' },
       ],
     },
+    credits: {
+      title: 'Credits',
+      intro:
+        'This site stands on the work of others. These are the ones it leans on most.',
+      items: [
+        { name: 'Inter', what: 'The typeface across the site, by Rasmus Andersson.' },
+        { name: 'OpenNext', what: 'Compiles Next.js for Cloudflare Workers so this site runs on the edge.' },
+        { name: 'Pages CMS', what: 'The browser based editor the blog is written in.' },
+        { name: 'ai.robots.txt', what: 'The crowdsourced list of AI crawlers the AI crawler policy tool relies on.' },
+        { name: 'web.dev and Baseline', what: 'The reference for what counts as a modern web platform feature.' },
+        { name: 'Lighthouse', what: 'The performance, accessibility and SEO audit CI runs against every build.' },
+      ],
+    },
     packages: {
       title: 'Packages',
       intro: 'The runtime pieces, with versions pulled from package.json at build time.',
