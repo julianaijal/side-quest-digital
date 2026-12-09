@@ -30,14 +30,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: post.description,
     alternates: { canonical: blogPath(post.slug) },
+    // openGraph and twitter replace the layout's objects instead of merging
+    // with them, so the shared fields are repeated here.
     openGraph: {
       type: 'article',
+      locale: 'en_US',
+      siteName: site.name,
       title,
       description: post.description,
       url: blogPath(post.slug),
       publishedTime: post.date,
       modifiedTime: post.updated,
       authors: [site.person],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: post.description,
     },
   };
 }
