@@ -382,6 +382,46 @@ export const site = {
         },
       ],
     },
+    security: {
+      title: 'Security headers',
+      intro:
+        'The headers the site sends on every response. The strongest proof is the configuration itself, so these are the real values that ship. The list stays in step with the ones in next.config through a shared module.',
+      items: [
+        {
+          header: 'Strict-Transport-Security',
+          what: 'Forces HTTPS for one year across every subdomain.',
+        },
+        {
+          header: 'Content-Security-Policy',
+          what: 'Locks every resource to this origin. Google Tag Manager is the only allowed exception.',
+        },
+        {
+          header: 'X-Content-Type-Options',
+          what: 'Stops a browser from reinterpreting a file as a different type than the server said.',
+        },
+        {
+          header: 'X-Frame-Options',
+          what: 'The site cannot be embedded in a frame anywhere.',
+        },
+        {
+          header: 'Referrer-Policy',
+          what: 'Full referrer for links within the site, only the origin when a link leaves.',
+        },
+        {
+          header: 'Permissions-Policy',
+          what: 'Camera, microphone, geolocation, payment, USB and browsing topics are all off.',
+        },
+        {
+          header: 'Cross-Origin-Opener-Policy',
+          what: 'The page cannot share a browsing context with windows on other origins.',
+        },
+      ],
+      observatoryLabel: 'Mozilla HTTP Observatory grade',
+      observatoryGrade: '[grade]',
+      observatoryLink: 'Run the site against the Mozilla HTTP Observatory',
+      observatoryUrl:
+        'https://developer.mozilla.org/en-US/observatory/analyze?host=side-quest-digital.com',
+    },
     changelog: {
       title: 'Recent changes',
       intro:
