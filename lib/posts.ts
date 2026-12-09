@@ -96,8 +96,8 @@ export function imageSize(file: string): { width: number; height: number } {
   throw new Error(`${file}: not a JPEG or PNG with a readable size`);
 }
 
-// Images become a figure with fixed dimensions, lazy loading and the
-// Markdown title as caption: ![alt text](/blog/slug/photo.jpg "Caption").
+// Images become a figure with fixed dimensions, lazy loading after the lead
+// image and the Markdown title as caption: ![alt text](/blog/slug/photo.jpg "Caption").
 // They must stand on their own line and live in public/, because the content
 // security policy only allows images from this origin.
 // Collects the images of the post being rendered; reset for every post.
@@ -118,9 +118,12 @@ const marked = new Marked({
       const file = join(publicDir, href);
       if (!existsSync(file)) throw new Error(`image ${href}: public${href} does not exist`);
       const { width, height } = imageSize(file);
+      // The lead image can be the largest element in the first screen, so it
+      // loads right away; the images further down wait until they are near.
+      const loading = rendered.length === 0 ? 'eager' : 'lazy';
       rendered.push({ src: href, alt: text, caption: title || undefined, width, height });
       const caption = title ? `<figcaption>${escapeHtml(title)}</figcaption>` : '';
-      return `<figure><img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" width="${width}" height="${height}" loading="lazy" decoding="async">${caption}</figure>\n`;
+      return `<figure><img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" width="${width}" height="${height}" loading="${loading}" decoding="async">${caption}</figure>\n`;
     },
   },
 });
