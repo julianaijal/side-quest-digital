@@ -1,0 +1,105 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/layout' as *;
+
+.trend {
+  margin: 0;
+}
+
+.multiples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: space(5);
+  margin-top: space(4);
+
+  @include below($bp-sm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.name {
+  font-size: $fs-small;
+  font-weight: $fw-semibold;
+  color: $theme-text;
+}
+
+.total {
+  margin-top: space(1);
+  font-size: $fs-meta;
+  color: $theme-text-3;
+}
+
+.plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 96px;
+  margin-top: space(3);
+  border-bottom: 1px solid $theme-border-strong;
+}
+
+// The top of the shared scale, so the bar heights can be read.
+.max {
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 1px dashed $theme-border;
+  font-size: $fs-caption;
+  line-height: 1;
+  color: $theme-text-3;
+  font-variant-numeric: tabular-nums;
+
+  span {
+    position: relative;
+    top: space(1);
+  }
+}
+
+.bar {
+  flex: 1 1 0;
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  background: $theme-accent;
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: space(1);
+  font-size: $fs-caption;
+  color: $theme-text-3;
+}
+
+.numbers {
+  margin-top: space(5);
+  font-size: $fs-small;
+  color: $theme-text-2;
+
+  summary {
+    cursor: pointer;
+    color: $theme-accent;
+  }
+}
+
+.table {
+  width: 100%;
+  margin-top: space(3);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    padding: space(1) space(2);
+    border-top: 1px solid $theme-border;
+    text-align: right;
+  }
+
+  th:first-child,
+  td:first-child {
+    text-align: left;
+  }
+
+  th {
+    font-weight: $fw-semibold;
+    color: $theme-text;
+  }
+}
