@@ -4,7 +4,7 @@ description: >-
   Google still sends billions of clicks to the open web. At Google Benelux
   Publisher Day in Amsterdam, the real question was who gets them next.
 date: 2026-12-08
-updated: ""
+updated: 2026-12-09
 draft: false
 eventName: Google Benelux Publisher Day 2026
 eventUrl: https://rsvp.withgoogle.com/events/benelux-pubday-2026
@@ -19,17 +19,17 @@ The clicks are not gone. But by the end of Google Benelux Publisher Day it was c
 
 ## Search: the click goes to the source you chose
 
-Barry Adams consults news publishers on SEO and audience growth at [Polemic Digital](https://www.polemicdigital.com/), and he likes to do the math out loud. Google says it handles more than 5 trillion searches a year. On his slide, 38% of them end in a click and three quarters of those clicks go to the open web. That makes about 28% of all searches, or roughly 1.4 trillion clicks a year by his back of the envelope math. His traffic chart put google.com miles ahead of chatgpt.com. Still bigger than anything else.
+Barry Adams consults news publishers on SEO and audience growth at [Polemic Digital](https://www.polemicdigital.com/), and he likes to do the math out loud. Google says it handles more than 5 trillion searches a year. On his slide, 38% of them end in a click and three quarters of those clicks go to the open web. That makes about 28% of all searches, or roughly 1.4 trillion clicks a year by his back of the envelope math. His traffic chart showed google.com with 1.015 trillion visits over the past year against 67.78 billion for chatgpt.com, about fifteen times as many.
 
-Then he turned the reassurance into a warning. His formula was three lines long: chase loyalty, not traffic. Journalism first, SEO second. Optimize for engagement, with explainers and background that keep readers for a second and third article. And his slide on what he calls Google's audience loyalty features, like preferred sources in Top Stories and Subscription Linking, was the most honest thing I saw all day.
+Then he turned the reassurance into a warning. His formula was three lines long: chase loyalty, not traffic. Journalism first, SEO second. Optimize for engagement, with explainers and background that keep readers for more than one article. And his slide on what he calls Google's audience loyalty features, like Favorites (since December 1 the name for preferred sources and Discover follows) and Subscription Linking, was the most honest thing I saw all day.
 
 ![Barry Adams on stage next to a slide titled These are audience loyalty features, ending with: your challenge is to become a source worth reading](/blog/google-benelux-publisher-day-2026/barry-adams.jpg "Barry Adams: loyalty features keep the readers you have. They won't win you new ones.")
 
-They help you stay visible to people who already like you. They won't win you new readers. If AI handles the generic question, the click that remains goes to the source someone already picked. Your challenge, as his slide put it, is to become a source worth reading.
+They help you stay visible to people who already like you. They won't win you new readers. If AI handles the generic question, the click that remains goes to the source someone already picked. Your challenge, as his slide put it, is to become a source worth reading. He backed it with two headlines: [The New York Times adding 420,000 digital subscribers in three months](https://pressgazette.co.uk/media_business/new-york-times-boosts-digital-subscribers-by-420000-in-three-months/), and [the Financial Times reaching record revenue of £566 million for 2025](https://pressgazette.co.uk/media_business/financial-times-revenue-2025/).
 
 ## YouTube: people come looking for you
 
-The YouTube session told the same story from another platform. Fleur van den Putten, who works with news and podcast partners at YouTube, showed that people there do not stumble on news the way they do in a social feed. Across all markets in the [Reuters Institute Digital News Report 2026](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026), 55% of YouTube news users say they come to the platform intentionally for news, and 58% of 18 to 24 year olds call it a useful way to get news. In the Dutch edition, published by the Commissariaat voor de Media (Dutch Media Authority), 50% of YouTube users aged 18 to 34 use it deliberately as a news platform.
+The YouTube session told the same story from another platform. Fleur van den Putten, who works with news and podcast partners at YouTube, showed that people there do not stumble on news the way they do in a social feed. Across all markets in the [Reuters Institute Digital News Report 2026](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026), 55% of YouTube news users think of it as a useful way of getting news, against 40% who mostly see news there while they came for something else. Among 18 to 24 year olds it is 58%, and in the Dutch edition, published by the Commissariaat voor de Media (Dutch Media Authority), 50% of 18 to 34 year olds.
 
 They come on purpose, and they go deep. That is why her advice leaned on the archive (current events revive older stories) as much as on Shorts, long explainers and podcasts.
 
@@ -45,13 +45,13 @@ Ezra Eeman, Director of AI in Media at the [World Association of News Publishers
 
 From pages to functions, his slide said. Content, metadata and rights go into a service layer, such as an MCP server, that assistants and agents can call: search the archive, get a trusted answer, fetch live context, subscribe. Reuters already runs one: since July 2026, its News Agency customers can connect their own AI agents to the Reuters content they subscribe to through an MCP server.
 
-The most striking numbers on his slides came from the citations in ChatGPT and AI Mode. In the analysis he showed, news and publishers were the largest category, 36.9% of citations in ChatGPT and 34.5% in AI Mode. And in Muck Rack's December 2025 study of more than a million links cited by ChatGPT, Gemini, Claude and Perplexity, half of all citations were no more than 11 months old. The machines that are supposed to replace publishers turn out to depend on them, and on fresh work in particular. Turning that into money is another matter, and he was candid that nobody has cracked it yet.
+The most striking numbers on his slides were about citations. In Muck Rack's December 2025 study of more than a million links cited by ChatGPT, Gemini, Claude and Perplexity, half of all citations were no more than 11 months old. The machines that are supposed to replace publishers turn out to depend on them, and on fresh work in particular. Turning that into money is another matter. His path runs from control to market to value capture: protocols first, then marketplaces, then licensing. None of the three works yet, he said, and he was candid about why.
 
 ## What I would do with this
 
-Three talks, three platforms, one direction. The open web is not closing. It is narrowing toward sources people and machines already trust. For a publisher, that is less a crisis than a brief:
+Three talks, three platforms, one direction. The open web is not closing. It is narrowing toward sources people and machines already trust. A UK study Ezra showed, [IPPR's AI's Got News For You](https://pressgazette.co.uk/platforms/ai-chatbots-answers-cite-narrow-range-of-top-newsbrands-led-by-bbc-and-guardian/), found that on average a third of journalistic citations in each AI tool went to a single newsbrand, and that the BBC, the most used news source in the country, did not appear in ChatGPT or Gemini at all. For a publisher, that is less a crisis than a brief:
 
-- **Measure loyalty, not only sessions.** Returning readers and preferred source adds say more about your future in search than a traffic spike.
+- **Measure loyalty, not only sessions.** Returning readers and Favorites adds say more about your future in search than a traffic spike, and since December, Search Console shows clicks from AI Overviews and AI Mode, not only impressions.
 - **Treat the archive as an asset.** In Discover, on YouTube and in AI answers, good older work keeps earning if it can be found.
 - **Make your journalism easy for machines to use.** Structured data, clear rights, clear freshness signals and, in time, a service layer of your own. Even this small site has an [llms.txt](/llms.txt) and an MCP endpoint.
 
