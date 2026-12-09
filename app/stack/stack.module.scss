@@ -1,0 +1,87 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/layout' as *;
+
+.main {
+  @include container;
+  padding-block: space(8) $section-y;
+
+  @include below($bp-sm) {
+    padding-block: space(6) $section-y-mobile;
+  }
+}
+
+.head {
+  max-width: 44rem;
+  margin-bottom: space(9);
+
+  @include below($bp-sm) {
+    margin-bottom: space(7);
+  }
+}
+
+.eyebrow {
+  @include eyebrow;
+  margin-bottom: space(4);
+}
+
+.title {
+  @include h2;
+}
+
+.intro {
+  margin-top: space(4);
+  max-width: 36rem;
+  font-size: $fs-lead;
+  line-height: $lh-lead;
+  color: $theme-text-2;
+}
+
+.updated {
+  margin-top: space(4);
+  font-size: $fs-meta;
+  color: $theme-text-3;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+
+  @include below($bp-sm) {
+    gap: space(7);
+  }
+}
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 2fr);
+  gap: space(5) space(7);
+  padding-top: space(5);
+  border-top: 1px solid $theme-border;
+
+  @include below($bp-md) {
+    grid-template-columns: 1fr;
+    gap: space(4);
+  }
+}
+
+.heading {
+  @include h3;
+  color: $theme-text;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+}
+
+.text {
+  color: $theme-text-2;
+  line-height: $lh-long;
+}
+
+.back {
+  margin-top: space(8);
+  font-size: $fs-small;
+}
