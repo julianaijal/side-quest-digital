@@ -348,6 +348,11 @@ export const site = {
           what: 'Builds through the OpenNext adapter and ships the Worker to Cloudflare, then pings IndexNow with the sitemap URLs.',
         },
         {
+          name: 'Pages CMS',
+          when: 'On each blog post save',
+          what: 'Writes a commit on main from the CMS in the browser. CI gates the deploy, so a post that breaks a rule stays offline.',
+        },
+        {
           name: 'Uptime',
           when: 'Every 15 minutes',
           what: 'Pings the homepage and opens an issue when it is down twice in a row. Closes the issue with a comment once the site is back.',
