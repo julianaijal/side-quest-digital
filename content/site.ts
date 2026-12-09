@@ -296,6 +296,8 @@ export const site = {
     intro:
       'A one page site is the smallest thing I can ship. It is also the easiest place to show how I work. Here is what it runs on, and why.',
     updated: 'Built 2026 · Last updated December 2026',
+    deployedLabel: 'Deployed',
+    commitLabel: 'from commit',
     sections: [
       {
         title: 'Framework and hosting',
@@ -345,7 +347,7 @@ export const site = {
         {
           name: 'Deploy',
           when: 'On push to main',
-          what: 'Builds through the OpenNext adapter and ships the Worker to Cloudflare, then pings IndexNow with the sitemap URLs.',
+          what: 'Builds through the OpenNext adapter with the Lighthouse numbers of the check job, ships the Worker to Cloudflare, then pings IndexNow with the sitemap URLs.',
         },
         {
           name: 'Pages CMS',
@@ -384,6 +386,59 @@ export const site = {
         'Bots Cloudflare has verified as who they claim to be, grouped by what they do. Counts are estimates from a sample.',
       pendingNote:
         'Live numbers appear here once the Cloudflare Analytics token is added as a CI secret.',
+    },
+    measured: {
+      title: 'Measured',
+      intro:
+        'The numbers of the build that is live now, measured in CI before it shipped, and how the site does for real Chrome users.',
+      lighthouseLabel: 'Lighthouse',
+      lighthouseNote:
+        'The homepage on a simulated phone, median of three runs in CI on {date}.',
+      lighthousePending: 'Lighthouse numbers appear here after the next deploy.',
+      scoreLabels: {
+        performance: 'Performance',
+        accessibility: 'Accessibility',
+        bestPractices: 'Best practices',
+        seo: 'SEO',
+      },
+      labLabels: {
+        lcp: 'Largest Contentful Paint',
+        tbt: 'Total Blocking Time',
+        cls: 'Cumulative Layout Shift',
+      },
+      weightLabel: 'Page weight',
+      weightNote: '{size} transferred in {requests} requests, everything the homepage loads.',
+      fieldLabel: 'Real users',
+      fieldNote:
+        'Chrome UX Report: the 75th percentile of real Chrome visits in the 28 days up to {date}, on all devices.',
+      fieldInsufficient:
+        'Not enough Chrome users have visited yet for Google to publish field data for this site. The numbers appear here once it does.',
+      fieldLabels: {
+        lcp: 'Largest Contentful Paint',
+        inp: 'Interaction to Next Paint',
+        cls: 'Cumulative Layout Shift',
+      },
+    },
+    structuredData: {
+      title: 'Structured data',
+      intro:
+        'Schema.org markup tells search engines and AI assistants what each page is about. It is built from the same copy as the pages, so the two never drift apart.',
+      items: [
+        { where: 'Every page', types: ['WebSite', 'Organization', 'ProfessionalService', 'Person'] },
+        { where: 'Blog', types: ['Blog', 'BlogPosting'] },
+        { where: 'Blog posts', types: ['BlogPosting', 'WebPage', 'BreadcrumbList'] },
+        { where: 'Event reports', types: ['Event'] },
+        { where: 'Tools', types: ['CollectionPage', 'ItemList'] },
+        { where: 'Each tool', types: ['SoftwareApplication', 'Offer', 'BreadcrumbList'] },
+      ],
+      testLabel: 'Check the homepage in the Rich Results Test',
+      testUrl: 'https://search.google.com/test/rich-results?url=https%3A%2F%2Fside-quest-digital.com%2F',
+    },
+    cta: {
+      title: 'Want this on your site?',
+      text: 'The same care for speed, accessibility and search goes into client work. Tell me what you are working on.',
+      label: 'Get in touch',
+      href: '/#contact',
     },
     palette: {
       title: 'Palette',
