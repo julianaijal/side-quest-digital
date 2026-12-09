@@ -285,6 +285,61 @@ export const site = {
     settingsLabel: 'Cookie settings',
   },
 
+  stack: {
+    linkLabel: 'Stack',
+    metaTitle: 'Stack · Side Quest Digital',
+    metaDescription:
+      'How this site is built: Next.js on Cloudflare, no tracking without consent, and a Lighthouse score that CI enforces on every change.',
+    backLabel: 'Back to the homepage',
+    eyebrow: 'Colophon',
+    title: 'The stack behind this site',
+    intro:
+      'A one page site is the smallest thing I can ship. It is also the easiest place to show how I work. Here is what it runs on, and why.',
+    updated: 'Last updated December 2026',
+    sections: [
+      {
+        title: 'Framework and hosting',
+        paragraphs: [
+          'The site is a Next.js app with the App Router, deployed to Cloudflare Workers through the OpenNext adapter. Pages are prerendered at build time, so the first request from anywhere in the world is served from the edge in milliseconds.',
+          'The domain is registered at TransIP. Email runs through Cloudflare Email Routing and lands in Gmail.',
+        ],
+      },
+      {
+        title: 'Content and SEO',
+        paragraphs: [
+          'All visible copy lives in one TypeScript file, no CMS. Pages are server components by default, so the HTML a crawler sees is the HTML a visitor sees.',
+          'The sitemap, robots.txt, canonical links, OpenGraph images and structured data are generated from the same source at build time. After each deploy, the sitemap URLs are sent to IndexNow so Bing and Yandex pick up changes within minutes.',
+        ],
+      },
+      {
+        title: 'Performance',
+        paragraphs: [
+          'No UI library, no animation library, no icon package. Styles are SASS modules with a shared design token file, so every size, color and radius comes from one place. Motion is CSS only and runs only when a visitor has not asked for reduced motion in their system settings.',
+          'CI runs Lighthouse against a real build on every pull request and fails below 90 for performance or below 100 for accessibility, best practices and SEO. The page you are reading now passes those gates.',
+        ],
+      },
+      {
+        title: 'Accessibility',
+        paragraphs: [
+          'Text meets WCAG AAA contrast (7:1 or more) against its background. There is a skip link, visible focus rings, one h1 per page and no color used as the only signal. Buttons and links have a minimum tap target of 44 by 44 pixels.',
+        ],
+      },
+      {
+        title: 'Privacy and analytics',
+        paragraphs: [
+          'Google Analytics loads through Google Tag Manager, but Consent Mode v2 starts denied. Cookies are only set after you click Allow in the cookie bar, and your choice is stored on your device. If your browser sends a Global Privacy Control signal, analytics stays off and the cookie bar does not appear.',
+          'The email address on this site is split into two halves in the HTML and only joined on click, so bots cannot scrape it from the source.',
+        ],
+      },
+      {
+        title: 'Automation',
+        paragraphs: [
+          'A GitHub Action runs lint, typecheck, tests, the build and site checks on every pull request. A weekly job checks the live site and tracks changes in the external specification. A separate monitor pings the homepage every fifteen minutes and opens an issue when it is down twice in a row.',
+        ],
+      },
+    ],
+  },
+
   tools: {
     meta: {
       title: 'Tools · Side Quest Digital',
