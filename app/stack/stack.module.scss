@@ -239,6 +239,46 @@
   font-size: $fs-small;
 }
 
+.changelog {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+  margin-top: space(5);
+}
+
+.changelogItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: space(2) space(4);
+  align-items: baseline;
+  padding-top: space(3);
+  border-top: 1px solid $theme-border;
+
+  @include below($bp-sm) {
+    grid-template-columns: 1fr;
+    gap: space(1);
+  }
+}
+
+.changelogSubject {
+  color: $theme-text;
+  line-height: $lh-body;
+}
+
+.changelogMeta {
+  display: flex;
+  align-items: baseline;
+  gap: space(3);
+  font-family: $font-mono;
+  font-size: $fs-meta;
+  color: $theme-text-3;
+  font-variant-numeric: tabular-nums;
+}
+
+.changelogSha a {
+  color: inherit;
+}
+
 .palette {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
