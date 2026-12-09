@@ -407,7 +407,7 @@ export const site = {
         cls: 'Cumulative Layout Shift',
       },
       weightLabel: 'Page weight',
-      weightNote: '{size} transferred in {requests} requests, everything the homepage loads.',
+      weightNote: '{size} in {requests} requests',
       fieldLabel: 'Real users',
       fieldNote:
         'Chrome UX Report: the 75th percentile of real Chrome visits in the 28 days up to {date}, on all devices.',
