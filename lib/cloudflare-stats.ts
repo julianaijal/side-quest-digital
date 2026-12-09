@@ -40,8 +40,14 @@ async function fetchZoneId(token: string, host: string): Promise<string | null> 
   const res = await fetch(`${API}/zones?name=${encodeURIComponent(host)}`, {
     headers: { Authorization: `Bearer ${token}` },
   });
-  if (!res.ok) return warn('zone lookup', `HTTP ${res.status}`);
-  const json = (await res.json()) as { result?: Array<{ id: string }> };
+  const json = (await res.json()) as {
+    result?: Array<{ id: string }>;
+    errors?: Array<{ code: number; message: string }>;
+  };
+  if (!res.ok) {
+    const reason = json.errors?.map((e) => `${e.code} ${e.message}`).join('; ');
+    return warn('zone lookup', `HTTP ${res.status}${reason ? ` (${reason})` : ''}`);
+  }
   return json.result?.[0]?.id ?? warn('zone lookup', `no zone found for ${host}`);
 }
 
@@ -126,7 +132,8 @@ async function fetchTraffic(
 // kept separate from the broader deploy token. Returns null when the
 // token is missing or any step fails, so the page falls back to a note.
 export async function getCloudflareStats(): Promise<CloudflareStats | null> {
-  const token = process.env.CLOUDFLARE_ANALYTICS_TOKEN;
+  // A pasted secret can carry a trailing newline, which Cloudflare rejects.
+  const token = process.env.CLOUDFLARE_ANALYTICS_TOKEN?.trim();
   if (!token) return null;
   try {
     const zoneId = await fetchZoneId(token, site.domain);
