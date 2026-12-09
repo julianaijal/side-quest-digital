@@ -26,8 +26,8 @@ export function CrawlerTrend({ days, copy }: { days: CrawlerDay[]; copy: Copy })
   return (
     <figure className={styles.trend}>
       <figcaption>
-        <h3 className={styles.name}>{copy.trendLabel}</h3>
-        <p className={styles.total}>{copy.trendNote}</p>
+        <h3 className={styles.label}>{copy.trendLabel}</h3>
+        <p className={styles.note}>{copy.trendNote}</p>
       </figcaption>
       <div className={styles.multiples}>
         {groups.map((group) => {
@@ -38,10 +38,10 @@ export function CrawlerTrend({ days, copy }: { days: CrawlerDay[]; copy: Copy })
               <p className={styles.total}>
                 {numberFormat.format(total)} {copy.trendTotalLabel.replace('{days}', String(days.length))}
               </p>
+              <p className={styles.scale} aria-hidden="true">
+                {numberFormat.format(max)}
+              </p>
               <div className={styles.plot} aria-hidden="true">
-                <div className={styles.max}>
-                  <span>{numberFormat.format(max)}</span>
-                </div>
                 {days.map((d) => (
                   <span
                     key={d.date}
