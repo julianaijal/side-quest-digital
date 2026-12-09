@@ -395,6 +395,12 @@ export const site = {
       crawlersLabel: 'Verified crawlers in the last {days} days',
       crawlersNote:
         'Bots Cloudflare has verified as who they claim to be, grouped by what they do. Counts are estimates from a sample.',
+      trendLabel: 'Verified crawler requests per day',
+      trendNote: 'AI covers AI Search, AI Crawler and AI Assistant. All three charts share one scale.',
+      trendGroups: { ai: 'AI', search: 'Search engines', other: 'Other verified bots' },
+      trendTotalLabel: 'in {days} days',
+      trendTableLabel: 'Show the numbers',
+      trendDateLabel: 'Date',
       pendingNote:
         'Live numbers appear here once the Cloudflare Analytics token is added as a CI secret.',
     },
