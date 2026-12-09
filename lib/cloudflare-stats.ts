@@ -78,10 +78,11 @@ async function fetchTraffic(
 }
 
 // Discover the zone id from the site's hostname, then query the
-// Cloudflare GraphQL Analytics API. Returns null when the token is
-// missing or any step fails, so the page can fall back to a note.
+// Cloudflare GraphQL Analytics API. Uses a dedicated analytics token,
+// kept separate from the broader deploy token. Returns null when the
+// token is missing or any step fails, so the page falls back to a note.
 export async function getCloudflareStats(): Promise<CloudflareStats | null> {
-  const token = process.env.CLOUDFLARE_API_TOKEN;
+  const token = process.env.CLOUDFLARE_ANALYTICS_TOKEN;
   if (!token) return null;
   try {
     const zoneId = await fetchZoneId(token, site.domain);
