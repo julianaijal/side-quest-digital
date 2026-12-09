@@ -13,6 +13,7 @@ import {
   getRecentCommits,
 } from '@/lib/build-info';
 import { getCruxResult } from '@/lib/crux';
+import { securityHeaders } from '@/lib/security-headers';
 import { ButtonLink } from '@/components/Button/ButtonLink';
 import { CrawlerTrend } from '@/components/CrawlerTrend/CrawlerTrend';
 import packageJson from '../../package.json';
@@ -92,6 +93,35 @@ export default async function Stack() {
               </div>
             </section>
           ))}
+          <section className={styles.section}>
+            <h2 className={styles.heading}>{stack.security.title}</h2>
+            <div className={styles.body}>
+              <p className={styles.text}>{stack.security.intro}</p>
+              <dl className={styles.packages}>
+                {stack.security.items.map((item) => {
+                  const actual = securityHeaders.find((h) => h.key === item.header);
+                  return (
+                    <div key={item.header} className={styles.package}>
+                      <dt className={styles.packageName}>
+                        <code className={styles.packageCode}>{item.header}</code>
+                      </dt>
+                      <dd className={styles.packageWhat}>
+                        {item.what}
+                        {actual && (
+                          <code className={styles.securityValue}>{actual.value}</code>
+                        )}
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+              <p className={styles.text}>
+                {stack.security.observatoryLabel}:{' '}
+                <strong>{stack.security.observatoryGrade}</strong>.{' '}
+                <a href={stack.security.observatoryUrl}>{stack.security.observatoryLink}</a>.
+              </p>
+            </div>
+          </section>
           <section className={styles.section}>
             <h2 className={styles.heading}>{measured.title}</h2>
             <div className={styles.body}>
