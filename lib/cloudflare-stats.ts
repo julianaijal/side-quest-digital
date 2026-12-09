@@ -4,7 +4,6 @@ export type CountryRequests = { code: string; requests: number };
 
 export type CloudflareStats = {
   requests: number;
-  countries: string[];
   // Requests per country, most requests first.
   byCountry: CountryRequests[];
   since: string;
@@ -91,7 +90,7 @@ async function fetchTraffic(
   token: string,
   zoneTag: string,
   since: string,
-): Promise<{ requests: number; countries: string[]; byCountry: CountryRequests[] } | null> {
+): Promise<{ requests: number; byCountry: CountryRequests[] } | null> {
   type Traffic = {
     viewer?: {
       zones?: Array<{
@@ -133,7 +132,7 @@ async function fetchTraffic(
   const byCountry = Array.from(perCountry, ([code, count]) => ({ code, requests: count })).sort(
     (a, b) => b.requests - a.requests || a.code.localeCompare(b.code),
   );
-  return { requests, countries: Array.from(perCountry.keys()).sort(), byCountry };
+  return { requests, byCountry };
 }
 
 // Discover the zone id from the site's hostname, then query the
@@ -155,13 +154,4 @@ export async function getCloudflareStats(): Promise<CloudflareStats | null> {
   } catch (error) {
     return warn('request', error instanceof Error ? error.message : String(error));
   }
-}
-
-export function flagFor(code: string): string {
-  if (code.length !== 2) return '';
-  const OFFSET = 127397;
-  return String.fromCodePoint(
-    code.toUpperCase().charCodeAt(0) + OFFSET,
-    code.toUpperCase().charCodeAt(1) + OFFSET,
-  );
 }
