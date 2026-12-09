@@ -4,8 +4,12 @@ import { getSite } from '@/content/getSite';
 import { site as content } from '@/content/site';
 import { PageHeader } from '@/components/PageHeader/PageHeader';
 import { Footer } from '@/components/Footer/Footer';
+import { getCloudflareStats, flagFor } from '@/lib/cloudflare-stats';
 import packageJson from '../../package.json';
 import styles from './stack.module.scss';
+
+const numberFormat = new Intl.NumberFormat('en-US');
+const sinceFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
 
 const versions: Record<string, string> = {
   ...packageJson.dependencies,
@@ -30,6 +34,7 @@ export const metadata: Metadata = {
 export default async function Stack() {
   const site = await getSite();
   const { stack } = site;
+  const stats = await getCloudflareStats();
   return (
     <>
       <PageHeader site={site} label={stack.backLabel} />
@@ -53,6 +58,43 @@ export default async function Stack() {
               </div>
             </section>
           ))}
+          <section className={styles.section}>
+            <h2 className={styles.heading}>{stack.stats.title}</h2>
+            <div className={styles.body}>
+              <p className={styles.text}>{stack.stats.intro}</p>
+              {stats ? (
+                <>
+                  <dl className={styles.stats}>
+                    <div className={styles.statBlock}>
+                      <dt className={styles.statLabel}>{stack.stats.requestsLabel}</dt>
+                      <dd className={styles.statValue}>{numberFormat.format(stats.requests)}</dd>
+                    </div>
+                    <div className={styles.statBlock}>
+                      <dt className={styles.statLabel}>{stack.stats.countriesLabel}</dt>
+                      <dd className={styles.statValue}>{stats.countries.length}</dd>
+                    </div>
+                  </dl>
+                  {stats.countries.length > 0 && (
+                    <p
+                      className={styles.flags}
+                      aria-label={`Visitors from ${stats.countries.length} countries`}
+                    >
+                      {stats.countries.map((code) => (
+                        <span key={code} title={code}>
+                          {flagFor(code)}
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                  <p className={styles.sinceMeta}>
+                    {stack.stats.sinceLabel} {sinceFormat.format(new Date(stats.since))}
+                  </p>
+                </>
+              ) : (
+                <p className={styles.pending}>{stack.stats.pendingNote}</p>
+              )}
+            </div>
+          </section>
           <section className={styles.section}>
             <h2 className={styles.heading}>{stack.automations.title}</h2>
             <div className={styles.body}>
