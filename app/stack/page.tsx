@@ -211,7 +211,11 @@ export default async function Stack() {
                   </p>
                   {stats.crawlerDaily.length > 1 && (
                     <div className={styles.breakdown}>
-                      <CrawlerTrend days={stats.crawlerDaily} copy={stack.stats} />
+                      <CrawlerTrend
+                        days={stats.crawlerDaily}
+                        categories={stats.crawlerCategories}
+                        copy={stack.stats}
+                      />
                     </div>
                   )}
                   {stats.byCountry.length > 0 && (

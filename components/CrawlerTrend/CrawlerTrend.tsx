@@ -1,4 +1,4 @@
-import type { CrawlerDay, CrawlerGroup } from '@/lib/cloudflare-stats';
+import type { CrawlerCategory, CrawlerDay, CrawlerGroup } from '@/lib/cloudflare-stats';
 import styles from './CrawlerTrend.module.scss';
 
 type Copy = {
@@ -8,6 +8,10 @@ type Copy = {
   trendTotalLabel: string;
   trendTableLabel: string;
   trendDateLabel: string;
+  categoryTableLabel: string;
+  categoryLabel: string;
+  categoryGroupLabel: string;
+  categoryRequestsLabel: string;
 };
 
 const groups: CrawlerGroup[] = ['ai', 'search', 'other'];
@@ -17,8 +21,17 @@ const day = (date: string) => dayFormat.format(new Date(`${date}T00:00:00Z`));
 
 // Small multiples of verified crawler requests per day: one column chart per
 // group on one shared scale, so the groups compare at a glance. Plain HTML and
-// CSS, with a native title tooltip on each bar and a table of the same numbers.
-export function CrawlerTrend({ days, copy }: { days: CrawlerDay[]; copy: Copy }) {
+// CSS, with a native title tooltip on each bar, a table of the same numbers and
+// a table of the Cloudflare categories behind the groups.
+export function CrawlerTrend({
+  days,
+  categories,
+  copy,
+}: {
+  days: CrawlerDay[];
+  categories: CrawlerCategory[];
+  copy: Copy;
+}) {
   if (days.length < 2) return null;
   const max = Math.max(1, ...days.flatMap((d) => groups.map((g) => d[g])));
   const first = days[0].date;
@@ -84,6 +97,29 @@ export function CrawlerTrend({ days, copy }: { days: CrawlerDay[]; copy: Copy })
           </tbody>
         </table>
       </details>
+      {categories.length > 0 && (
+        <details className={styles.numbers}>
+          <summary>{copy.categoryTableLabel}</summary>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th scope="col">{copy.categoryLabel}</th>
+                <th scope="col">{copy.categoryGroupLabel}</th>
+                <th scope="col">{copy.categoryRequestsLabel.replace('{days}', String(days.length))}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {categories.map((c) => (
+                <tr key={c.category}>
+                  <th scope="row">{c.category}</th>
+                  <td>{copy.trendGroups[c.group]}</td>
+                  <td>{numberFormat.format(c.requests)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      )}
     </figure>
   );
 }
