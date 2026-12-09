@@ -4,12 +4,16 @@ import { getSite } from '@/content/getSite';
 import { site as content } from '@/content/site';
 import { PageHeader } from '@/components/PageHeader/PageHeader';
 import { Footer } from '@/components/Footer/Footer';
-import { getCloudflareStats, flagFor } from '@/lib/cloudflare-stats';
+import { getCloudflareStats } from '@/lib/cloudflare-stats';
 import packageJson from '../../package.json';
 import styles from './stack.module.scss';
 
 const numberFormat = new Intl.NumberFormat('en-US');
 const sinceFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
+const countryNames = new Intl.DisplayNames('en-US', { type: 'region' });
+
+// The busiest countries get a row each; the rest share one row.
+const TOP_COUNTRIES = 10;
 
 const versions: Record<string, string> = {
   ...packageJson.dependencies,
@@ -74,17 +78,35 @@ export default async function Stack() {
                       <dd className={styles.statValue}>{stats.countries.length}</dd>
                     </div>
                   </dl>
-                  {stats.countries.length > 0 && (
-                    <p
-                      className={styles.flags}
-                      aria-label={`Visitors from ${stats.countries.length} countries`}
-                    >
-                      {stats.countries.map((code) => (
-                        <span key={code} title={code}>
-                          {flagFor(code)}
-                        </span>
-                      ))}
-                    </p>
+                  {stats.byCountry.length > 0 && (
+                    <div className={styles.countries}>
+                      <h3 className={styles.statLabel}>{stack.stats.countryListLabel}</h3>
+                      <ol className={styles.countryList}>
+                        {stats.byCountry.slice(0, TOP_COUNTRIES).map(({ code, requests }) => (
+                          <li key={code} className={styles.country}>
+                            <span>{countryNames.of(code) ?? code}</span>
+                            <span className={styles.countryCount}>
+                              {numberFormat.format(requests)}
+                            </span>
+                          </li>
+                        ))}
+                        {stats.byCountry.length > TOP_COUNTRIES && (
+                          <li className={styles.country}>
+                            <span>
+                              {stack.stats.otherCountriesLabel} (
+                              {stats.byCountry.length - TOP_COUNTRIES})
+                            </span>
+                            <span className={styles.countryCount}>
+                              {numberFormat.format(
+                                stats.byCountry
+                                  .slice(TOP_COUNTRIES)
+                                  .reduce((sum, { requests }) => sum + requests, 0),
+                              )}
+                            </span>
+                          </li>
+                        )}
+                      </ol>
+                    </div>
                   )}
                   <p className={styles.sinceMeta}>
                     {stack.stats.sinceLabel} {sinceFormat.format(new Date(stats.since))}
