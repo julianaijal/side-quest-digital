@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { co2 } from '@tgwf/co2';
 
 export type LighthouseSummary = {
   date: string;
@@ -70,4 +71,13 @@ export function getRecentCommits(limit = 10): Commit[] {
   } catch {
     return [];
   }
+}
+
+// Cloudflare is on the Green Web Foundation's verified green hosting list,
+// so the estimate uses the green multiplier of the Sustainable Web Design
+// model (via @tgwf/co2).
+const co2Estimator = new co2({});
+
+export function getCarbonGrams(bytes: number): number {
+  return co2Estimator.perVisit(bytes, true) as number;
 }
