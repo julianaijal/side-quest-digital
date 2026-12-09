@@ -160,6 +160,12 @@
   margin-top: space(6);
 }
 
+.breakdownNote {
+  margin-top: space(2);
+  font-size: $fs-meta;
+  color: $theme-text-3;
+}
+
 .breakdownList {
   margin-top: space(3);
   list-style: none;
