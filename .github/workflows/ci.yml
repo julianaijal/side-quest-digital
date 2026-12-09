@@ -6,6 +6,10 @@ on:
     types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
+  # Rebuilds and deploys main every morning (06:00 in Amsterdam in winter), so
+  # the numbers on the Stack page never lag more than a day.
+  schedule:
+    - cron: '0 5 * * *'
 
 permissions:
   contents: read
@@ -80,7 +84,7 @@ jobs:
           if-no-files-found: ignore
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'schedule') && github.ref == 'refs/heads/main'
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -106,5 +110,7 @@ jobs:
           CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
           CRUX_API_KEY: ${{ secrets.CRUX_API_KEY }}
           SITE_DEPLOY_SHA: ${{ github.sha }}
+      # A scheduled rebuild changes no content, so search engines need no ping.
       - name: Ping IndexNow
+        if: github.event_name == 'push'
         run: node scripts/indexnow.ts
