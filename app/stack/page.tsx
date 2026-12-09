@@ -5,7 +5,7 @@ import { site as content } from '@/content/site';
 import { PageHeader } from '@/components/PageHeader/PageHeader';
 import { Footer } from '@/components/Footer/Footer';
 import { getCloudflareStats } from '@/lib/cloudflare-stats';
-import { getDeployInfo, getLighthouseSummary } from '@/lib/build-info';
+import { getDeployInfo, getLastCommitDate, getLighthouseSummary } from '@/lib/build-info';
 import { getCruxResult } from '@/lib/crux';
 import { ButtonLink } from '@/components/Button/ButtonLink';
 import packageJson from '../../package.json';
@@ -49,6 +49,7 @@ export default async function Stack() {
   const [stats, crux] = await Promise.all([getCloudflareStats(), getCruxResult()]);
   const lighthouse = getLighthouseSummary();
   const deploy = getDeployInfo();
+  const lastCommit = getLastCommitDate();
   const { measured, structuredData, cta } = stack;
   return (
     <>
@@ -58,7 +59,10 @@ export default async function Stack() {
           <p className={styles.eyebrow}>{stack.eyebrow}</p>
           <h1 className={styles.title}>{stack.title}</h1>
           <p className={styles.intro}>{stack.intro}</p>
-          <p className={styles.updated}>{stack.updated}</p>
+          <p className={styles.updated}>
+            {stack.built}
+            {lastCommit && ` · ${stack.updatedLabel} ${dayFormat.format(new Date(lastCommit))}`}
+          </p>
           {deploy && (
             <p className={styles.deployed}>
               {stack.deployedLabel} {dayFormat.format(new Date(deploy.date))} {stack.commitLabel}{' '}
