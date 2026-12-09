@@ -2,6 +2,8 @@ import { site } from '@/content/site';
 
 export type CountryRequests = { code: string; requests: number };
 
+export type CrawlerRequests = { category: string; requests: number };
+
 export type CloudflareStats = {
   requests: number;
   // HTML responses only, so images, scripts and styles do not count.
@@ -9,6 +11,10 @@ export type CloudflareStats = {
   // Requests per country, most requests first.
   byCountry: CountryRequests[];
   since: string;
+  // Requests from bots Cloudflare has verified, per category, over the
+  // last crawlerDays days. Empty when that query fails.
+  crawlers: CrawlerRequests[];
+  crawlerDays: number;
 };
 
 // The site went live in November 2026. Stats cover from this date forward,
@@ -56,15 +62,20 @@ async function fetchZoneId(token: string, host: string): Promise<string | null> 
   return json.result?.[0]?.id ?? warn('zone lookup', `no zone found for ${host}`);
 }
 
-// The plan decides how far back daily data reaches. Start at SINCE, or at
-// the oldest day the plan still allows when SINCE lies further back.
-async function fetchStart(token: string, zoneTag: string): Promise<string | null> {
+type Limits = { enabled: boolean; notOlderThan: number; maxDuration: number };
+
+type Windows = { since: string; crawlerSince: string | null; crawlerDays: number };
+
+const DAY = 86_400;
+
+// The plan decides how far back each dataset reaches. Daily data starts at
+// SINCE, or at the oldest day the plan still allows when SINCE lies further
+// back. Crawler data covers as many whole days as the plan allows.
+async function fetchWindows(token: string, zoneTag: string): Promise<Windows | null> {
   type Settings = {
     viewer?: {
       zones?: Array<{
-        settings?: {
-          httpRequests1dGroups?: { enabled: boolean; notOlderThan: number; maxDuration: number };
-        };
+        settings?: { httpRequests1dGroups?: Limits; httpRequestsAdaptiveGroups?: Limits };
       }>;
     };
   };
@@ -73,19 +84,72 @@ async function fetchStart(token: string, zoneTag: string): Promise<string | null
     `query settings($zoneTag: String!) {
       viewer {
         zones(filter: { zoneTag: $zoneTag }) {
-          settings { httpRequests1dGroups { enabled notOlderThan maxDuration } }
+          settings {
+            httpRequests1dGroups { enabled notOlderThan maxDuration }
+            httpRequestsAdaptiveGroups { enabled notOlderThan maxDuration }
+          }
         }
       }
     }`,
     { zoneTag },
   );
   if (!data) return null;
-  const limits = data.viewer?.zones?.[0]?.settings?.httpRequests1dGroups;
-  if (!limits?.enabled) return warn('settings', 'daily HTTP data is not available for this zone');
-  const DAY = 86_400;
-  const reach = Math.min(limits.notOlderThan, limits.maxDuration) - DAY;
+  const settings = data.viewer?.zones?.[0]?.settings;
+  const daily = settings?.httpRequests1dGroups;
+  if (!daily?.enabled) return warn('settings', 'daily HTTP data is not available for this zone');
+  const reach = Math.min(daily.notOlderThan, daily.maxDuration) - DAY;
   const oldest = new Date(Date.now() - reach * 1000).toISOString().slice(0, 10);
-  return oldest > SINCE ? oldest : SINCE;
+  const adaptive = settings?.httpRequestsAdaptiveGroups;
+  const crawlerDays = adaptive?.enabled
+    ? Math.floor(Math.min(adaptive.notOlderThan, adaptive.maxDuration) / DAY) - 1
+    : 0;
+  const crawlerSince =
+    crawlerDays > 0 ? new Date(Date.now() - crawlerDays * DAY * 1000).toISOString() : null;
+  return { since: oldest > SINCE ? oldest : SINCE, crawlerSince, crawlerDays };
+}
+
+// Cloudflare verifies known bots and sorts them into categories such as
+// Search Engine Crawler or AI Crawler. Requests without a category are
+// people and unverified bots, so they are left out.
+async function fetchCrawlers(
+  token: string,
+  zoneTag: string,
+  since: string,
+): Promise<CrawlerRequests[] | null> {
+  type Crawlers = {
+    viewer?: {
+      zones?: Array<{
+        httpRequestsAdaptiveGroups?: Array<{
+          count: number;
+          dimensions: { verifiedBotCategory: string };
+        }>;
+      }>;
+    };
+  };
+  const data = await graphql<Crawlers>(
+    token,
+    `query crawlers($zoneTag: String!, $since: Time!) {
+      viewer {
+        zones(filter: { zoneTag: $zoneTag }) {
+          httpRequestsAdaptiveGroups(
+            limit: 100
+            filter: { datetime_geq: $since, verifiedBotCategory_neq: "" }
+            orderBy: [count_DESC]
+          ) {
+            count
+            dimensions { verifiedBotCategory }
+          }
+        }
+      }
+    }`,
+    { zoneTag, since },
+  );
+  if (!data) return null;
+  const groups = data.viewer?.zones?.[0]?.httpRequestsAdaptiveGroups;
+  if (!groups) return warn('crawlers', 'no crawler data returned');
+  return groups
+    .filter((g) => g.dimensions.verifiedBotCategory)
+    .map((g) => ({ category: g.dimensions.verifiedBotCategory, requests: g.count }));
 }
 
 async function fetchTraffic(
@@ -151,11 +215,15 @@ export async function getCloudflareStats(): Promise<CloudflareStats | null> {
   try {
     const zoneId = await fetchZoneId(token, site.domain);
     if (!zoneId) return null;
-    const since = await fetchStart(token, zoneId);
-    if (!since) return null;
-    const traffic = await fetchTraffic(token, zoneId, since);
+    const windows = await fetchWindows(token, zoneId);
+    if (!windows) return null;
+    const { since, crawlerSince, crawlerDays } = windows;
+    const [traffic, crawlers] = await Promise.all([
+      fetchTraffic(token, zoneId, since),
+      crawlerSince ? fetchCrawlers(token, zoneId, crawlerSince) : null,
+    ]);
     if (!traffic) return null;
-    return { ...traffic, since };
+    return { ...traffic, since, crawlers: crawlers ?? [], crawlerDays };
   } catch (error) {
     return warn('request', error instanceof Error ? error.message : String(error));
   }
