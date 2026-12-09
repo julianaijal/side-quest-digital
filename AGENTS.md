@@ -51,7 +51,7 @@ Posts live at `/blog/<slug>` and are Markdown files in `content/blog/<slug>.md`,
 
 ## Automation
 
-- `.github/workflows/ci.yml`: on every pull request and push to `main`, runs lint, typecheck, tests, the build, and `check:site` against the build. Then it runs Lighthouse against the build (`scripts/check-lighthouse.ts`) and keeps the HTML report as a workflow artifact. On pull requests it also checks every commit message and the branch name (`scripts/git-workflow.ts`).
+- `.github/workflows/ci.yml`: on every pull request and push to `main`, runs lint, typecheck, tests, the build, and `check:site` against the build. Then it runs Lighthouse against the build (`scripts/check-lighthouse.ts`) and keeps the HTML report as a workflow artifact. On pull requests it also checks every commit message, the branch name and the description (`scripts/git-workflow.ts`).
 - `.github/workflows/site-watch.yml`: every Monday, checks the live site (`--live`) and fetches changes in the external website specification from the MCP endpoint in the repository variable `SPEC_MCP_URL`. Failures and changes open GitHub issues (labels `site-check` and `spec-change`). Do not name the specification in commits or code.
 - `.github/workflows/uptime.yml`: every 15 minutes, checks that the homepage returns 200; opens an issue (label `uptime`) when it is down twice in a row and closes it once the site is back.
 - When a rule changes, update `scripts/check-site.ts` with it, so CI keeps enforcing it.
@@ -65,18 +65,18 @@ Posts live at `/blog/<slug>` and are Markdown files in `content/blog/<slug>.md`,
 
 ### Commit messages
 
-A plain subject line in the imperative, like the Git project itself: "Add IndexNow ping after each deploy". CI checks every commit in a pull request and the branch name (`scripts/git-workflow.ts`):
+A plain subject line in the imperative, like the Git project itself: "Add IndexNow ping after each deploy". CI checks every commit in a pull request, the branch name and the pull request description (`scripts/git-workflow.ts`):
 
 - No type prefix such as `feat:`, `fix:` or `ci:`.
 - Start with a capital, no full stop at the end.
-- Subject and every body and footer line at most 100 characters; wrap the body. A blank line between subject and body.
+- Subject and every body line at most 100 characters; wrap the body. A blank line between subject and body.
+- No trailers or footers: a commit ends with its body, and a pull request description ends with what a reviewer needs.
 - Merge, revert, fixup and squash commits that git writes itself are skipped.
 
 ### Pull requests
 
 - A pull request is appropriate when a reviewer would get value from seeing the change in isolation, or when CI needs to gate it. Trivial one-line hygiene changes (gitignore, typo, dotfile tweak) can go straight to `main`.
-- Pull request descriptions cover the change and what a reviewer needs, nothing else: no lines saying which tool generated them.
-- No `Co-Authored-By` trailers for tools in commit messages.
+- Pull request descriptions cover the change and what a reviewer needs, nothing else.
 
 ### Branch names
 
