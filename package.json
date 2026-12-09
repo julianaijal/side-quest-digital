@@ -25,6 +25,7 @@
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.20.20",
+    "@tgwf/co2": "^0.19.0",
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
