@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/PageHeader/PageHeader';
 import { Footer } from '@/components/Footer/Footer';
 import { getCloudflareStats } from '@/lib/cloudflare-stats';
 import {
+  getCarbonGrams,
   getDeployInfo,
   getLastCommitDate,
   getLighthouseSummary,
@@ -25,6 +26,7 @@ const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeri
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 const milliseconds = (ms: number) => `${numberFormat.format(Math.round(ms))} ms`;
 const kilobytes = (bytes: number) => `${numberFormat.format(Math.round(bytes / 1024))} kB`;
+const grams = (g: number) => `${g.toFixed(2)} g`;
 
 // The busiest countries get a row each; the rest share one row.
 const TOP_COUNTRIES = 5;
@@ -122,6 +124,7 @@ export default async function Stack() {
                             .replace('{size}', kilobytes(lighthouse.totalBytes))
                             .replace('{requests}', String(lighthouse.requests)),
                         ],
+                        [measured.carbonLabel, grams(getCarbonGrams(lighthouse.totalBytes))],
                       ].map(([label, value]) => (
                         <div key={label} className={styles.breakdownRow}>
                           <dt>{label}</dt>
@@ -129,6 +132,7 @@ export default async function Stack() {
                         </div>
                       ))}
                     </dl>
+                    <p className={styles.breakdownNote}>{measured.carbonNote}</p>
                   </>
                 ) : (
                   <p className={styles.pending}>{measured.lighthousePending}</p>
