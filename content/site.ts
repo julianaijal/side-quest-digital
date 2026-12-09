@@ -338,6 +338,19 @@ export const site = {
         ],
       },
     ],
+    packages: {
+      title: 'Packages',
+      intro: 'The runtime pieces, with versions pulled from package.json at build time.',
+      items: [
+        { pkg: 'next', what: 'The framework. App Router, prerendering, static routes.' },
+        { pkg: 'react', what: 'The UI primitives. Server components by default.' },
+        { pkg: '@opennextjs/cloudflare', what: 'Compiles the Next output to a Cloudflare Worker.' },
+        { pkg: 'sass', what: 'Styles. Each page has its own module that shares one token file.' },
+        { pkg: 'typescript', what: 'Types across copy, components and config.' },
+        { pkg: 'lighthouse', what: 'Runs against each pull request in CI and fails below the threshold.' },
+        { pkg: 'wrangler', what: 'Deploys the Worker to Cloudflare.' },
+      ],
+    },
   },
 
   tools: {
