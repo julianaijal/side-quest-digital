@@ -331,13 +331,39 @@ export const site = {
           'The email address on this site is split into two halves in the HTML and only joined on click, so bots cannot scrape it from the source.',
         ],
       },
-      {
-        title: 'Automation',
-        paragraphs: [
-          'A GitHub Action runs lint, typecheck, tests, the build and site checks on every pull request. A weekly job checks the live site and tracks changes in the external specification. A separate monitor pings the homepage every fifteen minutes and opens an issue when it is down twice in a row.',
-        ],
-      },
     ],
+    automations: {
+      title: 'Automation',
+      intro:
+        'Routines that keep the site honest. Each one is a workflow in .github/workflows that opens an issue when something needs attention.',
+      items: [
+        {
+          name: 'CI',
+          when: 'On every pull request and push to main',
+          what: 'Lint, typecheck, tests, build and site checks against the production output. Lighthouse runs three times; the median must clear 90 for performance and 100 for accessibility, best practices and SEO.',
+        },
+        {
+          name: 'Deploy',
+          when: 'On push to main',
+          what: 'Builds through the OpenNext adapter and ships the Worker to Cloudflare, then pings IndexNow with the sitemap URLs.',
+        },
+        {
+          name: 'Uptime',
+          when: 'Every 15 minutes',
+          what: 'Pings the homepage and opens an issue when it is down twice in a row. Closes the issue with a comment once the site is back.',
+        },
+        {
+          name: 'Site watch',
+          when: 'Every Monday',
+          what: 'Runs the site check against the live site and tracks changes in the external website specification. Failures and spec changes open issues.',
+        },
+        {
+          name: 'Crawler updates',
+          when: 'Every Monday',
+          what: 'Diffs the upstream AI crawler list against the one bundled in the AI crawler policy tool and opens an issue when it changed.',
+        },
+      ],
+    },
     packages: {
       title: 'Packages',
       intro: 'The runtime pieces, with versions pulled from package.json at build time.',
