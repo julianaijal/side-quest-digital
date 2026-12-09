@@ -295,7 +295,7 @@ export const site = {
     title: 'The stack behind this site',
     intro:
       'A one page site is the smallest thing I can ship. It is also the easiest place to show how I work. Here is what it runs on, and why.',
-    updated: 'Last updated December 2026',
+    updated: 'Built 2026 · Last updated December 2026',
     sections: [
       {
         title: 'Framework and hosting',
