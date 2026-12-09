@@ -1,9 +1,10 @@
 // Checks the commits and branch name of a pull request against the git
 // workflow in AGENTS.md: a short subject in the imperative, starting with a
-// capital and without a type prefix such as "feat:", and short kebab case
-// branch names.
+// capital and without a type prefix such as "feat:", no trailers or footers,
+// and short kebab case branch names. With PR_BODY set, the pull
+// request description is checked for footers too.
 //
-//   node scripts/git-workflow.ts <base sha> <head sha> <branch>
+//   PR_BODY="..." node scripts/git-workflow.ts <base sha> <head sha> <branch>
 //
 // Merge, revert, fixup and squash commits that git writes itself are skipped.
 // Exits 1 on any failure and prints a Markdown report.
@@ -15,6 +16,12 @@ const maxLineLength = 100;
 const generated = /^(Merge (branch|pull request|remote-tracking branch) |Revert "|fixup! |squash! |amend! )/;
 // A Conventional Commits style prefix like "feat:" or "fix(nav):".
 const typePrefix = /^[a-z]+(\([^)]*\))?!?: /;
+// A commit or description ends with the change itself: no trailers or footers.
+const footerLine = /^\s*(\p{Extended_Pictographic}\s*)?(co-authored-by:|generated (with|by)\b)/imu;
+
+export function checkPullRequestBody(body: string): string[] {
+  return footerLine.test(body) ? ['description ends with a footer; remove it'] : [];
+}
 
 export function checkCommitMessage(message: string): string[] {
   const lines = message.replace(/\s+$/, '').split('\n');
@@ -30,6 +37,7 @@ export function checkCommitMessage(message: string): string[] {
   if (subject.length > maxLineLength) errors.push(`subject is ${subject.length} characters, max ${maxLineLength}`);
 
   if (lines.length > 1 && lines[1] !== '') errors.push('no blank line between subject and body');
+  if (footerLine.test(message)) errors.push('message has a trailer or footer; remove it');
   lines.slice(1).forEach((line, index) => {
     if (line.length > maxLineLength && !/^\S+$|https?:\/\//.test(line)) {
       errors.push(`line ${index + 2} is ${line.length} characters, max ${maxLineLength}`);
@@ -67,6 +75,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 
   const failures: string[] = [];
   for (const error of checkBranchName(branch)) failures.push(`- Branch: ${error}`);
+  for (const error of checkPullRequestBody(process.env.PR_BODY ?? '')) {
+    failures.push(`- Pull request: ${error}`);
+  }
   const list = commits(base, head);
   for (const { sha, message } of list) {
     for (const error of checkCommitMessage(message)) failures.push(`- \`${sha}\` ${error}`);
