@@ -126,6 +126,73 @@
   line-height: $lh-body;
 }
 
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: space(5);
+  margin-top: space(5);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+}
+
+.swatchColor {
+  aspect-ratio: 2 / 1;
+  border-radius: $radius-md;
+  border: 1px solid $theme-border;
+}
+
+.swatchMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: space(2);
+}
+
+.swatchName {
+  font-weight: $fw-semibold;
+  color: $theme-text;
+}
+
+.swatchHex {
+  font-family: $font-mono;
+  font-size: $fs-meta;
+  color: $theme-text-3;
+}
+
+.swatchWhat {
+  color: $theme-text-2;
+  line-height: $lh-body;
+  font-size: $fs-small;
+}
+
+.principles {
+  margin-top: space(5);
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+}
+
+.principle {
+  position: relative;
+  padding-left: space(5);
+  color: $theme-text-2;
+  line-height: $lh-body;
+}
+
+.principle::before {
+  content: '·';
+  position: absolute;
+  left: space(2);
+  color: $theme-accent;
+  font-weight: $fw-bold;
+}
+
 .back {
   margin-top: space(8);
   font-size: $fs-small;
