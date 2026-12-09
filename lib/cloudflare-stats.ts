@@ -12,6 +12,9 @@ export type CloudflareStats = {
   // Requests from bots Cloudflare has verified, per day and group, oldest
   // day first. Empty when that query fails.
   crawlerDaily: CrawlerDay[];
+  // The same requests per Cloudflare category over the whole window, most
+  // requests first.
+  crawlerCategories: CrawlerCategory[];
 };
 
 // The site went live in November 2026. Stats cover from this date forward,
@@ -109,6 +112,8 @@ export type CrawlerGroup = 'ai' | 'search' | 'other';
 
 export type CrawlerDay = { date: string } & Record<CrawlerGroup, number>;
 
+export type CrawlerCategory = { category: string; group: CrawlerGroup; requests: number };
+
 // Cloudflare's verified bot categories, folded into three groups for the
 // trend chart. Anything not named here counts as other.
 const crawlerGroups: Record<string, CrawlerGroup> = {
@@ -121,12 +126,13 @@ const crawlerGroups: Record<string, CrawlerGroup> = {
 // Cloudflare verifies known bots and sorts them into categories such as
 // Search Engine Crawler or AI Crawler. Requests without a category are
 // people and unverified bots, so they are left out. Returns the requests
-// per day per group, with days without requests filled in as zero.
+// per day per group, with days without requests filled in as zero, and the
+// totals per category.
 async function fetchCrawlers(
   token: string,
   zoneTag: string,
   since: string,
-): Promise<CrawlerDay[] | null> {
+): Promise<{ daily: CrawlerDay[]; categories: CrawlerCategory[] } | null> {
   type Crawlers = {
     viewer?: {
       zones?: Array<{
@@ -160,6 +166,7 @@ async function fetchCrawlers(
   if (!groups) return warn('crawlers', 'no crawler data returned');
 
   const days = new Map<string, CrawlerDay>();
+  const totals = new Map<string, number>();
   const first = since.slice(0, 10);
   const today = new Date().toISOString().slice(0, 10);
   for (let day = new Date(`${first}T00:00:00Z`); ; day.setUTCDate(day.getUTCDate() + 1)) {
@@ -170,10 +177,16 @@ async function fetchCrawlers(
   for (const { count, dimensions } of groups) {
     const { date, verifiedBotCategory: category } = dimensions;
     if (!category) continue;
+    totals.set(category, (totals.get(category) ?? 0) + count);
     const day = days.get(date);
     if (day) day[crawlerGroups[category] ?? 'other'] += count;
   }
-  return Array.from(days.values());
+  const categories = Array.from(totals, ([category, requests]) => ({
+    category,
+    group: crawlerGroups[category] ?? 'other',
+    requests,
+  })).sort((a, b) => b.requests - a.requests || a.category.localeCompare(b.category));
+  return { daily: Array.from(days.values()), categories };
 }
 
 async function fetchTraffic(
@@ -247,7 +260,12 @@ export async function getCloudflareStats(): Promise<CloudflareStats | null> {
       crawlerSince ? fetchCrawlers(token, zoneId, crawlerSince) : null,
     ]);
     if (!traffic) return null;
-    return { ...traffic, since, crawlerDaily: crawlers ?? [] };
+    return {
+      ...traffic,
+      since,
+      crawlerDaily: crawlers?.daily ?? [],
+      crawlerCategories: crawlers?.categories ?? [],
+    };
   } catch (error) {
     return warn('request', error instanceof Error ? error.message : String(error));
   }
