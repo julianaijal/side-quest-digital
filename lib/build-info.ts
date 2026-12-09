@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -32,4 +33,16 @@ export function getDeployInfo(): DeployInfo | null {
   const sha = process.env.SITE_DEPLOY_SHA;
   if (!sha) return null;
   return { sha, date: new Date().toISOString() };
+}
+
+// The date of the commit being built: the last time anything on the site
+// changed. A scheduled rebuild keeps this date and only moves the deploy date.
+// Returns null outside a git checkout.
+export function getLastCommitDate(): string | null {
+  try {
+    const date = execFileSync('git', ['log', '-1', '--format=%cI'], { encoding: 'utf8' }).trim();
+    return date || null;
+  } catch {
+    return null;
+  }
 }
