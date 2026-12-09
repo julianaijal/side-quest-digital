@@ -372,12 +372,16 @@ export const site = {
     stats: {
       title: 'Traffic',
       intro:
-        'These numbers count every edge request, whether the visitor allowed analytics or not. That includes bots, crawlers and every image or script a page loads, so they are not visitor counts. They refresh on every deploy.',
+        'What Cloudflare sees at the edge, without cookies and whether the visitor allowed analytics or not. Bots count too, so these are not visitor numbers. They refresh on every deploy.',
       sinceLabel: 'Since',
+      pageViewsLabel: 'page views',
       requestsLabel: 'requests',
       countriesLabel: 'countries',
       countryListLabel: 'Requests by country',
       otherCountriesLabel: 'Other countries',
+      crawlersLabel: 'Verified crawlers in the last {days} days',
+      crawlersNote:
+        'Bots Cloudflare has verified as who they claim to be, grouped by what they do. Counts are estimates from a sample.',
       pendingNote:
         'Live numbers appear here once the Cloudflare Analytics token is added as a CI secret.',
     },
