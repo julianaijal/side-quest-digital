@@ -145,3 +145,4 @@ From the Night Reef design, left out of the first version on purpose:
 - [ ] Cloudflare Zaraz instead of Google Tag Manager, for a Lighthouse performance score of 100. GTM (about 180 KB, one long task) is the only thing between the site and 100: without it the page scores 100 even at 10x CPU slowdown. Rebuild the GTM container in Zaraz and pass the cookie bar choice to Zaraz consent. Then raise the performance minimum in `scripts/check-lighthouse.ts` to 100
 - [ ] Dutch version
 - [ ] Remove GEO if it stays a hype topic (layout for three cards: analytics full width)
+- [ ] AEO citation widget on `/stack`: a weekly workflow that asks a handful of prompts to ChatGPT, Claude and Perplexity, stores the answers with citations, and shows how often Side Quest Digital is mentioned. The strongest signal of SEO work in the AI answer era, and the most ambitious of the colophon ideas
