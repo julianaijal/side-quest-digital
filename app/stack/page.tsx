@@ -8,6 +8,7 @@ import { getCloudflareStats } from '@/lib/cloudflare-stats';
 import { getDeployInfo, getLastCommitDate, getLighthouseSummary } from '@/lib/build-info';
 import { getCruxResult } from '@/lib/crux';
 import { ButtonLink } from '@/components/Button/ButtonLink';
+import { CrawlerTrend } from '@/components/CrawlerTrend/CrawlerTrend';
 import packageJson from '../../package.json';
 import styles from './stack.module.scss';
 
@@ -224,6 +225,11 @@ export default async function Stack() {
                           </li>
                         ))}
                       </ol>
+                    </div>
+                  )}
+                  {stats.crawlerDaily.length > 1 && (
+                    <div className={styles.breakdown}>
+                      <CrawlerTrend days={stats.crawlerDaily} copy={stack.stats} />
                     </div>
                   )}
                   {stats.byCountry.length > 0 && (
