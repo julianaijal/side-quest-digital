@@ -393,6 +393,19 @@ export const site = {
         { name: 'Lighthouse', what: 'The performance, accessibility and SEO audit CI runs against every build.' },
       ],
     },
+    principles: {
+      title: 'What this site does not do',
+      intro:
+        'The negative space. These choices are as deliberate as the rest.',
+      items: [
+        'No comments, no reactions, no social share widgets.',
+        'No tracking before you consent. Analytics only runs after you click Allow.',
+        'No UI library, animation library or icon package.',
+        'No ads, no affiliate links, no sponsored content.',
+        'No dark patterns in the cookie bar. Decline is a plain button, same weight as Allow.',
+        'No invented stats. Numbers on this site are either placeholders or real.',
+      ],
+    },
     packages: {
       title: 'Packages',
       intro: 'The runtime pieces, with versions pulled from package.json at build time.',
