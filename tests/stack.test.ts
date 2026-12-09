@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { site } from '../content/site.ts';
+import { securityHeaders } from '../lib/security-headers.ts';
 
 // Every '@type' value written in the app and lib source.
 function schemaTypes(): Set<string> {
@@ -55,5 +56,12 @@ test('the Stack page only lists packages the site depends on', () => {
   const deps = { ...pkg.dependencies, ...pkg.devDependencies };
   for (const { pkg: name } of site.stack.packages.items) {
     assert.ok(name in deps, `${name} is not in package.json`);
+  }
+});
+
+test('the Stack page only lists security headers the site sends', () => {
+  const sent = new Set(securityHeaders.map((h) => h.key));
+  for (const { header } of site.stack.security.items) {
+    assert.ok(sent.has(header), `${header} is not in lib/security-headers`);
   }
 });
