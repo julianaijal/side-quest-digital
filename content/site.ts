@@ -382,6 +382,15 @@ export const site = {
         },
       ],
     },
+    changelog: {
+      title: 'Recent changes',
+      intro:
+        'The last ten commits on main, read from git at build time. Each one is a single logical change, and each one shipped a moment after it was pushed.',
+      moreLabel: 'See the full history on GitHub',
+      moreUrl: 'https://github.com/julianaijal/side-quest-digital/commits/main',
+      commitUrlPrefix: 'https://github.com/julianaijal/side-quest-digital/commit/',
+      emptyNote: 'No history available in this build.',
+    },
     stats: {
       title: 'Traffic',
       intro:
