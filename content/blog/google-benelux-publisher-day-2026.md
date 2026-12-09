@@ -66,5 +66,3 @@ The chairs from the morning were taken now, by [John Mueller](https://developers
 ![John Mueller and the interviewer seated on stage below a slide titled From the audience, with the question about AI answers and the relationship between publishers and search](/blog/google-benelux-publisher-day-2026/fireside.jpg "The question everyone came with, asked out loud during the fireside chat with John Mueller.")
 
 It was the question behind every talk that day, and after hearing Barry, Fleur, Koen, Albert and Ezra, I think it belongs to every newsroom in the room as much as to Google. When the answer no longer needs a click, why would anyone still come to you?
-
-*Side Quest Digital works on SEO for publishers. Google had no say in this post.*
