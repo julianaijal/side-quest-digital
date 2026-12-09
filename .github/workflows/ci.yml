@@ -44,6 +44,7 @@ jobs:
       - run: npm run build
         env:
           CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+          CRUX_API_KEY: ${{ secrets.CRUX_API_KEY }}
 
       - name: Check the production build
         run: |
@@ -70,6 +71,14 @@ jobs:
           path: lighthouse.report.html
           if-no-files-found: ignore
 
+      # The deploy job builds the Stack page with these numbers.
+      - name: Keep the Lighthouse summary
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-summary
+          path: lighthouse.summary.json
+          if-no-files-found: ignore
+
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: check
@@ -84,11 +93,18 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Get the Lighthouse summary of the check job
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lighthouse-summary
+        continue-on-error: true
       - name: Build and deploy to Cloudflare Workers
         run: npx opennextjs-cloudflare build && npx opennextjs-cloudflare deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+          CRUX_API_KEY: ${{ secrets.CRUX_API_KEY }}
+          SITE_DEPLOY_SHA: ${{ github.sha }}
       - name: Ping IndexNow
         run: node scripts/indexnow.ts
