@@ -399,6 +399,10 @@ export const site = {
       trendTotalLabel: 'in {days} days',
       trendTableLabel: 'Show the numbers',
       trendDateLabel: 'Date',
+      categoryTableLabel: 'Show the bot categories',
+      categoryLabel: 'Cloudflare category',
+      categoryGroupLabel: 'Chart',
+      categoryRequestsLabel: 'Requests in {days} days',
       pendingNote:
         'Live numbers appear here once the Cloudflare Analytics token is added as a CI secret.',
     },
