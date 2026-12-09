@@ -9,11 +9,25 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: space(5);
-  margin-top: space(4);
+  margin-top: space(3);
 
   @include below($bp-sm) {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.label {
+  font-size: $fs-label;
+  font-weight: $fw-semibold;
+  letter-spacing: $ls-label;
+  text-transform: uppercase;
+  color: $theme-text-3;
+}
+
+.note {
+  margin-top: space(2);
+  font-size: $fs-meta;
+  color: $theme-text-3;
 }
 
 .name {
@@ -34,24 +48,18 @@
   align-items: flex-end;
   gap: 2px;
   height: 96px;
-  margin-top: space(3);
+  margin-top: space(1);
+  border-top: 1px dashed $theme-border;
   border-bottom: 1px solid $theme-border-strong;
 }
 
-// The top of the shared scale, so the bar heights can be read.
-.max {
-  position: absolute;
-  inset: 0 0 auto;
-  border-top: 1px dashed $theme-border;
+// The top of the shared scale, above the plot so it never covers a bar.
+.scale {
+  margin-top: space(3);
   font-size: $fs-caption;
   line-height: 1;
   color: $theme-text-3;
   font-variant-numeric: tabular-nums;
-
-  span {
-    position: relative;
-    top: space(1);
-  }
 }
 
 .bar {
