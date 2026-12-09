@@ -81,6 +81,51 @@
   line-height: $lh-long;
 }
 
+.packages {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  margin-top: space(5);
+}
+
+.package {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: space(3) space(5);
+  align-items: baseline;
+  padding-top: space(3);
+  border-top: 1px solid $theme-border;
+
+  @include below($bp-sm) {
+    grid-template-columns: 1fr;
+    gap: space(2);
+  }
+}
+
+.packageName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: space(2);
+}
+
+.packageCode {
+  font-family: $font-mono;
+  font-size: $fs-small;
+  color: $theme-accent;
+}
+
+.packageVersion {
+  font-family: $font-mono;
+  font-size: $fs-meta;
+  color: $theme-text-3;
+}
+
+.packageWhat {
+  color: $theme-text-2;
+  line-height: $lh-body;
+}
+
 .back {
   margin-top: space(8);
   font-size: $fs-small;
