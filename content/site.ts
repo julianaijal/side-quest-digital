@@ -309,7 +309,7 @@ export const site = {
       {
         title: 'Content and SEO',
         paragraphs: [
-          'All visible copy lives in one TypeScript file, no CMS. Pages are server components by default, so the HTML a crawler sees is the HTML a visitor sees.',
+          'Page copy lives in one TypeScript file. Blog posts are Markdown files I write in Pages CMS, which commits each one to the repository, so there is no database behind the site. Pages are server components by default, so the HTML a crawler sees is the HTML a visitor sees.',
           'The sitemap, robots.txt, canonical links, OpenGraph images and structured data are generated from the same source at build time. After each deploy, the sitemap URLs are sent to IndexNow so Bing and Yandex pick up changes within minutes.',
         ],
       },
