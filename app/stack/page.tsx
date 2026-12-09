@@ -5,7 +5,12 @@ import { site as content } from '@/content/site';
 import { PageHeader } from '@/components/PageHeader/PageHeader';
 import { Footer } from '@/components/Footer/Footer';
 import { getCloudflareStats } from '@/lib/cloudflare-stats';
-import { getDeployInfo, getLastCommitDate, getLighthouseSummary } from '@/lib/build-info';
+import {
+  getDeployInfo,
+  getLastCommitDate,
+  getLighthouseSummary,
+  getRecentCommits,
+} from '@/lib/build-info';
 import { getCruxResult } from '@/lib/crux';
 import { ButtonLink } from '@/components/Button/ButtonLink';
 import { CrawlerTrend } from '@/components/CrawlerTrend/CrawlerTrend';
@@ -51,6 +56,7 @@ export default async function Stack() {
   const lighthouse = getLighthouseSummary();
   const deploy = getDeployInfo();
   const lastCommit = getLastCommitDate();
+  const recentCommits = getRecentCommits(10);
   const { measured, structuredData, cta } = stack;
   return (
     <>
@@ -269,6 +275,34 @@ export default async function Stack() {
                   </div>
                 ))}
               </dl>
+            </div>
+          </section>
+          <section className={styles.section}>
+            <h2 className={styles.heading}>{stack.changelog.title}</h2>
+            <div className={styles.body}>
+              <p className={styles.text}>{stack.changelog.intro}</p>
+              {recentCommits.length > 0 ? (
+                <ol className={styles.changelog}>
+                  {recentCommits.map((commit) => (
+                    <li key={commit.sha} className={styles.changelogItem}>
+                      <span className={styles.changelogSubject}>{commit.subject}</span>
+                      <span className={styles.changelogMeta}>
+                        <span>{dayFormat.format(new Date(commit.date))}</span>
+                        <span className={styles.changelogSha}>
+                          <a href={`${stack.changelog.commitUrlPrefix}${commit.sha}`}>
+                            {commit.sha.slice(0, 7)}
+                          </a>
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className={styles.pending}>{stack.changelog.emptyNote}</p>
+              )}
+              <p className={styles.text}>
+                <a href={stack.changelog.moreUrl}>{stack.changelog.moreLabel}</a>
+              </p>
             </div>
           </section>
           <section className={styles.section}>
