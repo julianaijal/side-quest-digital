@@ -369,6 +369,17 @@ export const site = {
         },
       ],
     },
+    palette: {
+      title: 'Palette',
+      intro:
+        'The Night Reef palette. A dark theme with sea green neutrals, mint as the brand color and sand reserved for action.',
+      items: [
+        { name: 'Zeenacht', hex: '#0E1A18', what: 'Page background and insets.' },
+        { name: 'Mist', hex: '#C2CEC8', what: 'Hero lead and intro paragraphs.' },
+        { name: 'Mint', hex: '#8CCFB2', what: 'Links, icons, lines and the focus ring.' },
+        { name: 'Zand', hex: '#E9B96E', what: 'The call to action button and the quest marker. Used sparingly.' },
+      ],
+    },
     packages: {
       title: 'Packages',
       intro: 'The runtime pieces, with versions pulled from package.json at build time.',
