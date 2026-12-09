@@ -86,6 +86,10 @@
     cursor: pointer;
     color: $theme-accent;
   }
+
+  & + & {
+    margin-top: space(3);
+  }
 }
 
 .table {
