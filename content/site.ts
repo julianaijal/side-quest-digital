@@ -396,7 +396,8 @@ export const site = {
       crawlersNote:
         'Bots Cloudflare has verified as who they claim to be, grouped by what they do. Counts are estimates from a sample.',
       trendLabel: 'Verified crawler requests per day',
-      trendNote: 'AI covers AI Search, AI Crawler and AI Assistant. All three charts share one scale.',
+      trendNote:
+        'Bots Cloudflare has verified as who they claim to be, grouped by what they do. AI covers AI Search, AI Crawler and AI Assistant. All three charts share one scale, and the counts are estimates from a sample.',
       trendGroups: { ai: 'AI', search: 'Search engines', other: 'Other verified bots' },
       trendTotalLabel: 'in {days} days',
       trendTableLabel: 'Show the numbers',
