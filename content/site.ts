@@ -296,6 +296,8 @@ export const site = {
     intro:
       'A one page site is the smallest thing I can ship. It is also the easiest place to show how I work. Here is what it runs on, and why.',
     updated: 'Built 2026 · Last updated December 2026',
+    built: 'Built 2026',
+    updatedLabel: 'Last updated',
     deployedLabel: 'Deployed',
     commitLabel: 'from commit',
     sections: [
@@ -341,13 +343,17 @@ export const site = {
       items: [
         {
           name: 'CI',
-          when: 'On every pull request and push to main',
+          workflow: 'ci.yml',
+          jobs: ['check'],
+          when: 'On every pull request, every push to main and every morning',
           what: 'Lint, typecheck, tests, build and site checks against the production output. Lighthouse runs three times; the median must clear 90 for performance and 100 for accessibility, best practices and SEO.',
         },
         {
           name: 'Deploy',
-          when: 'On push to main',
-          what: 'Builds through the OpenNext adapter with the Lighthouse numbers of the check job, ships the Worker to Cloudflare, then pings IndexNow with the sitemap URLs.',
+          workflow: 'ci.yml',
+          jobs: ['deploy'],
+          when: 'On every push to main and every morning',
+          what: 'Builds through the OpenNext adapter with the Lighthouse numbers of the check job, ships the Worker to Cloudflare. After a push it also pings IndexNow with the sitemap URLs; the morning rebuild only refreshes the numbers.',
         },
         {
           name: 'Pages CMS',
@@ -356,16 +362,22 @@ export const site = {
         },
         {
           name: 'Uptime',
+          workflow: 'uptime.yml',
+          jobs: ['check'],
           when: 'Every 15 minutes',
           what: 'Pings the homepage and opens an issue when it is down twice in a row. Closes the issue with a comment once the site is back.',
         },
         {
           name: 'Site watch',
+          workflow: 'site-watch.yml',
+          jobs: ['live-site', 'spec-changes'],
           when: 'Every Monday',
           what: 'Runs the site check against the live site and tracks changes in the external website specification. Failures and spec changes open issues.',
         },
         {
           name: 'Crawler updates',
+          workflow: 'site-watch.yml',
+          jobs: ['crawler-updates'],
           when: 'Every Monday',
           what: 'Diffs the upstream AI crawler list against the one bundled in the AI crawler policy tool and opens an issue when it changed.',
         },
@@ -374,7 +386,7 @@ export const site = {
     stats: {
       title: 'Traffic',
       intro:
-        'What Cloudflare sees at the edge, without cookies and whether the visitor allowed analytics or not. Bots count too, so these are not visitor numbers. They refresh on every deploy.',
+        'What Cloudflare sees at the edge, without cookies and whether the visitor allowed analytics or not. Bots count too, so these are not visitor numbers. They refresh every morning and on every deploy.',
       sinceLabel: 'Since',
       pageViewsLabel: 'pages served',
       requestsLabel: 'requests',
