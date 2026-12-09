@@ -21,6 +21,9 @@ export function Footer({ site }: { site: Site }) {
           <Link href="/blog" className={styles.link}>
             {site.blog.title}
           </Link>
+          <Link href="/stack" className={styles.link}>
+            {site.stack.linkLabel}
+          </Link>
           <Link href="/privacy" className={styles.link}>
             {site.privacy.linkLabel}
           </Link>
