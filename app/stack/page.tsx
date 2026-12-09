@@ -4,7 +4,17 @@ import { getSite } from '@/content/getSite';
 import { site as content } from '@/content/site';
 import { PageHeader } from '@/components/PageHeader/PageHeader';
 import { Footer } from '@/components/Footer/Footer';
+import packageJson from '../../package.json';
 import styles from './stack.module.scss';
+
+const versions: Record<string, string> = {
+  ...packageJson.dependencies,
+  ...packageJson.devDependencies,
+};
+
+function versionOf(name: string): string {
+  return (versions[name] ?? '').replace(/^[\^~]/, '');
+}
 
 export const metadata: Metadata = {
   title: content.stack.metaTitle,
@@ -43,6 +53,23 @@ export default async function Stack() {
               </div>
             </section>
           ))}
+          <section className={styles.section}>
+            <h2 className={styles.heading}>{stack.packages.title}</h2>
+            <div className={styles.body}>
+              <p className={styles.text}>{stack.packages.intro}</p>
+              <dl className={styles.packages}>
+                {stack.packages.items.map((item) => (
+                  <div key={item.pkg} className={styles.package}>
+                    <dt className={styles.packageName}>
+                      <code className={styles.packageCode}>{item.pkg}</code>
+                      <span className={styles.packageVersion}>{versionOf(item.pkg)}</span>
+                    </dt>
+                    <dd className={styles.packageWhat}>{item.what}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
         </div>
         <p className={styles.back}>
           <Link href="/">{stack.backLabel}</Link>
