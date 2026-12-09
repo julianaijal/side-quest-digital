@@ -14,10 +14,20 @@ export const metadata: Metadata = {
     canonical: blogPath(),
     types: { 'application/rss+xml': [{ url: '/blog/feed.xml', title: site.blog.feedTitle }] },
   },
+  // openGraph and twitter replace the layout's objects instead of merging
+  // with them, so the shared fields are repeated here.
   openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    siteName: site.name,
     title: site.blog.meta.title,
     description: site.blog.meta.description,
     url: blogPath(),
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: site.blog.meta.title,
+    description: site.blog.meta.description,
   },
 };
 
